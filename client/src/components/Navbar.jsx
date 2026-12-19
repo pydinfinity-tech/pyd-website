@@ -249,9 +249,14 @@ export default function Navbar({ services, activeSection }) {
                 )}
               </div>
             ) : (
-              <Button variant="outline-nav" size="sm" to="/signin">
-                Sign in
-              </Button>
+              <>
+                <Button variant="outline-nav" size="sm" to="/signin">
+                  Sign in
+                </Button>
+                <Button variant="outline-nav" size="sm" to="/signup">
+                  Sign up
+                </Button>
+              </>
             )}
             <Button variant="primary" size="sm" to="/contact">
               <PhoneIcon size={14} />

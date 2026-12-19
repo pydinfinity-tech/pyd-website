@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api/client';
 import { FALLBACK_CAREERS } from '../data/fallbackContent';
 import Seo from '../components/Seo';
@@ -12,6 +12,8 @@ export default function CareersPage() {
   const [jobs, setJobs] = useState(FALLBACK_CAREERS);
   const [applyOpen, setApplyOpen] = useState(false);
   const [selectedJob, setSelectedJob] = useState(null);
+  const [query, setQuery] = useState('');
+  const navigate = useNavigate();
 
   useEffect(() => {
     api.getJobs().then((r) => r.jobs?.length && setJobs(r.jobs)).catch(() => {});
@@ -25,6 +27,9 @@ export default function CareersPage() {
       setApplyOpen(true);
     }
   }, [slug, jobs]);
+
+  const q = query.trim().toLowerCase();
+  const visibleJobs = jobs.filter((j) => !q || `${j.title} ${j.author} ${(j.skills || []).join(' ')}`.toLowerCase().includes(q));
 
   return (
     <div className="route-fade">
@@ -50,8 +55,13 @@ export default function CareersPage() {
 
       <section className="band band--white">
         <div className="container">
+          <div className="field job-search">
+            <label htmlFor="job-search">Search jobs by title or skill</label>
+            <input id="job-search" type="search" placeholder="e.g. Python, Java, Power BI" value={query} onChange={(e) => setQuery(e.target.value)} />
+          </div>
+          {visibleJobs.length === 0 && <p>No openings match “{query}”.</p>}
           <div className="careers-grid-3">
-            {jobs.map((job, idx) => (
+            {visibleJobs.map((job, idx) => (
               <article
                 key={job.slug || job.id || job.title}
                 className="career-card"
@@ -72,17 +82,12 @@ export default function CareersPage() {
                   <span>{job.location}</span>
                   <span>{job.type}</span>
                 </div>
-                <h2 style={{ fontSize: 20, marginBottom: 10 }}>{job.title}</h2>
+                <h2 style={{ fontSize: 20, marginBottom: 10 }}>
+                  <Link to={`/careers/${job.slug}`}>{job.title}</Link>
+                </h2>
                 <p style={{ fontSize: 14.5, flex: 1 }}>{job.description}</p>
-                <Button
-                  variant="primary"
-                  size="sm"
-                  onClick={() => {
-                    setSelectedJob(job);
-                    setApplyOpen(true);
-                  }}
-                >
-                  Apply Now
+                <Button variant="primary" size="sm" to={`/careers/${job.slug}`}>
+                  View Details &amp; Apply
                 </Button>
               </article>
             ))}
@@ -96,6 +101,7 @@ export default function CareersPage() {
         onClose={() => {
           setApplyOpen(false);
           setSelectedJob(null);
+          if (slug) navigate(`/careers/${slug}`, { replace: true });
         }}
       />
     </div>

@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { getPool } from './db.js';
 import { requireAuth } from './auth.js';
 import { rateLimit, requireDb } from './util.js';
-import { clean, isEmail, isHttpUrl, normalizePhone } from './validators.js';
+import { clean, isEmail, isHttpUrl, normalizeContactPhone } from './validators.js';
 import { JOBS } from './jobs.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -41,7 +41,7 @@ router.post('/', requireDb, requireAuth, rateLimit(10), (req, res) => {
     if (!jobTitle) return fail('This position is not open for applications');
     const full_name = clean(b.full_name, 120);
     const email = clean(b.email, 160).toLowerCase();
-    const phone = normalizePhone(b.phone);
+    const phone = normalizeContactPhone(b.phone);
     const location = clean(b.location, 120);
     const exp = Number(b.experience_years);
     const linkedin = clean(b.linkedin_url, 300);

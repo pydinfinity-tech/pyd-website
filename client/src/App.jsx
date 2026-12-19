@@ -15,6 +15,7 @@ import PortfolioPage from './pages/PortfolioPage';
 import CareersPage from './pages/CareersPage';
 import ContactPage from './pages/ContactPage';
 import SignInPage from './pages/SignInPage';
+import JobDetailPage from './pages/JobDetailPage';
 import MyApplicationsPage from './pages/MyApplicationsPage';
 import LegalPage from './pages/LegalPage';
 import NotFoundPage from './pages/NotFoundPage';
@@ -77,10 +78,12 @@ export default function App() {
           />
           <Route path="/portfolio" element={<PortfolioPage />} />
           <Route path="/careers" element={<CareersPage />} />
+          <Route path="/careers/:slug" element={<JobDetailPage />} />
           <Route path="/careers/apply/:slug" element={<CareersPage />} />
           <Route path="/my-applications" element={<MyApplicationsPage />} />
           <Route path="/contact" element={<ContactPage />} />
-          <Route path="/signin" element={<SignInPage />} />
+          <Route path="/signin" element={<SignInPage key="signin" />} />
+          <Route path="/signup" element={<SignInPage key="signup" mode="register" />} />
           <Route path="/support" element={<LegalPage type="support" />} />
           <Route path="/blog" element={<LegalPage type="blog" />} />
           <Route path="/seo-checklist" element={<LegalPage type="seoChecklist" />} />

@@ -23,3 +23,19 @@ export function passwordProblem(p) {
   if (!/[A-Za-z]/.test(p) || !/\d/.test(p)) return 'Password must contain letters and numbers';
   return null;
 }
+
+// Country dial codes offered on the sign-up form: [digits allowed in the national number]
+export const PHONE_RULES = {
+  '+91': /^[6-9]\d{9}$/, '+1': /^\d{10}$/, '+44': /^\d{10}$/, '+971': /^\d{9}$/, '+65': /^\d{8}$/,
+  '+61': /^\d{9}$/, '+60': /^\d{9,10}$/, '+94': /^\d{9}$/, '+966': /^\d{9}$/, '+49': /^\d{10,11}$/
+};
+
+export const ROLES = ['Student', 'Fresher', 'Working Professional', 'Client / Business Owner'];
+
+/** Indian 10-digit number, or an international number written as +<code><number>. */
+export function normalizeContactPhone(v) {
+  const indian = normalizePhone(v);
+  if (indian) return indian;
+  const d = String(v ?? '').replace(/[\s\-()]/g, '');
+  return /^\+(?!91)\d{8,14}$/.test(d) ? d : null;
+}

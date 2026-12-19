@@ -14,7 +14,6 @@ import TechArcRibbon from '../components/TechArcRibbon';
 import TestimonialSlider from '../components/TestimonialSlider';
 import ContactSection from '../components/ContactSection';
 import AddressMap from '../components/AddressMap';
-import ApplyModal from '../components/ApplyModal';
 import ImageSlot from '../components/ImageSlot';
 import Button from '../components/Button';
 import { ArrowRightIcon } from '../components/Icons';
@@ -24,8 +23,6 @@ export default function HomePage({ services }) {
   const [testimonials, setTestimonials] = useState(FALLBACK_TESTIMONIALS);
   const [jobs, setJobs] = useState(FALLBACK_CAREERS);
   const [selectedProject, setSelectedProject] = useState(null);
-  const [applyModalOpen, setApplyModalOpen] = useState(false);
-  const [applyJob, setApplyJob] = useState(null);
 
   useEffect(() => {
     api.getPortfolio(false).then((r) => r.projects?.length && setProjects(r.projects)).catch(() => {});
@@ -237,25 +234,9 @@ export default function HomePage({ services }) {
                   <span>{job.published_date || 'Open Role'}</span>
                 </div>
                 <h3 className="career-card__title">{job.title}</h3>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setApplyJob(job);
-                    setApplyModalOpen(true);
-                  }}
-                  style={{
-                    background: 'none',
-                    border: 0,
-                    padding: 0,
-                    fontWeight: 600,
-                    fontSize: 13.5,
-                    color: 'var(--blue-600)',
-                    cursor: 'pointer',
-                    textAlign: 'left'
-                  }}
-                >
+                <Link to={`/careers/${job.slug}`} style={{ fontWeight: 600, fontSize: 13.5, color: 'var(--blue-600)' }}>
                   View details ›
-                </button>
+                </Link>
               </article>
             ))}
           </div>
@@ -329,14 +310,6 @@ export default function HomePage({ services }) {
         </div>
       )}
 
-      <ApplyModal
-        open={applyModalOpen}
-        initialJob={applyJob}
-        onClose={() => {
-          setApplyModalOpen(false);
-          setApplyJob(null);
-        }}
-      />
     </div>
   );
 }

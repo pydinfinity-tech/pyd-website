@@ -4,12 +4,12 @@ import jwt from 'jsonwebtoken';
 import { OAuth2Client } from 'google-auth-library';
 import { getPool } from './db.js';
 import { rateLimit, requireDb } from './util.js';
-import { clean, isEmail, normalizePhone, passwordProblem } from './validators.js';
+import { clean, isEmail, passwordProblem, PHONE_RULES, ROLES } from './validators.js';
 
 const router = Router();
 const secret = () => process.env.JWT_SECRET || 'dev-secret-change-me';
 const sign = (id) => jwt.sign({ uid: id }, secret(), { expiresIn: '7d' });
-const publicUser = (u) => ({ id: u.id, name: u.name, email: u.email, phone: u.phone, avatar: u.avatar });
+const publicUser = (u) => ({ id: u.id, name: u.name, email: u.email, phone: u.phone, country_code: u.country_code, role: u.role, avatar: u.avatar });
 const findByEmail = async (email) => (await getPool().execute('SELECT * FROM users WHERE email = ?', [email]))[0][0];
 
 export async function requireAuth(req, res, next) {
@@ -29,19 +29,25 @@ router.get('/config', (_req, res) => res.json({ googleClientId: process.env.GOOG
 router.post('/register', requireDb, rateLimit(10), async (req, res) => {
   const name = clean(req.body?.name, 80);
   const email = clean(req.body?.email, 160).toLowerCase();
-  const phone = normalizePhone(req.body?.phone);
+  const country_code = clean(req.body?.country_code, 6);
+  const phone = String(req.body?.phone ?? '').replace(/[\s\-()]/g, '');
+  const role = clean(req.body?.role, 40);
   const password = req.body?.password;
   if (name.length < 2) return res.status(400).json({ error: 'Please enter your full name' });
   if (!isEmail(email)) return res.status(400).json({ error: 'Please enter a valid email address' });
-  if (!phone) return res.status(400).json({ error: 'Enter a valid 10-digit mobile number' });
+  const rule = PHONE_RULES[country_code];
+  if (!rule) return res.status(400).json({ error: 'Please select your country code' });
+  if (!rule.test(phone)) return res.status(400).json({ error: country_code === '+91' ? 'Enter a valid 10-digit mobile number' : 'Enter a valid mobile number for the selected country' });
+  if (!ROLES.includes(role)) return res.status(400).json({ error: 'Please select your role' });
   const pw = passwordProblem(password);
   if (pw) return res.status(400).json({ error: pw });
+  if (password !== req.body?.confirm_password) return res.status(400).json({ error: 'Passwords do not match' });
   try {
     const existing = await findByEmail(email);
     if (existing) return res.status(409).json({ error: 'This email is already registered. Please sign in' });
     const hash = await bcrypt.hash(password, 10);
-    const [r] = await getPool().execute('INSERT INTO users (name, email, phone, password_hash) VALUES (?,?,?,?)', [name, email, phone, hash]);
-    res.status(201).json({ token: sign(r.insertId), user: publicUser({ id: r.insertId, name, email, phone, avatar: null }) });
+    const [r] = await getPool().execute('INSERT INTO users (name, email, country_code, phone, role, password_hash) VALUES (?,?,?,?,?,?)', [name, email, country_code, phone, role, hash]);
+    res.status(201).json({ token: sign(r.insertId), user: publicUser({ id: r.insertId, name, email, country_code, phone, role, avatar: null }) });
   } catch (e) { console.error('[register]', e); res.status(500).json({ error: 'Could not create your account' }); }
 });
 

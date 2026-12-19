@@ -1,3 +1,5 @@
+import { CAREERS_APPLY_BEFORE, CAREERS_POSTED, JOB_LIST, ORIGINAL_DETAILS } from './jobs.js';
+
 export const FALLBACK_SERVICES = [
   {
     id: 1,
@@ -280,7 +282,7 @@ export const FALLBACK_TESTIMONIALS = [
   }
 ];
 
-export const FALLBACK_CAREERS = [
+const BASE_CAREERS = [
   {
     id: 1,
     slug: 'senior-react-developer',
@@ -336,6 +338,17 @@ export const FALLBACK_CAREERS = [
     image_url: '/images/slots/career-2.jpg',
     description: 'Learn Google Ads, Meta Ads and GA4 on live campaigns.'
   }
+];
+
+export const FALLBACK_CAREERS = [
+  ...BASE_CAREERS.map((job) => ({
+    ...job,
+    schedule: 'Full time',
+    posted: CAREERS_POSTED,
+    applyBefore: CAREERS_APPLY_BEFORE,
+    ...ORIGINAL_DETAILS[job.slug]
+  })),
+  ...JOB_LIST.map((job, i) => ({ ...job, image_url: `/images/slots/career-${(i % 3) + 1}.jpg` }))
 ];
 
 export const FALLBACK_HOME_FAQS = [

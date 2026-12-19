@@ -1,12 +1,16 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { api } from '../api/client';
 import { useAuth } from '../context/AuthContext';
-import { isEmail, isHttpUrl, normalizePhone, passwordProblem } from '../utils/validators';
+import { isEmail, isHttpUrl, normalizeContactPhone } from '../utils/validators';
 import Button from './Button';
 import CareerList from './CareerList';
-import GoogleSignInButton from './GoogleSignInButton';
 
 const NOTICE_OPTIONS = ['Immediate', '15 days', '30 days', '60 days', '90 days'];
+const accountPhone = (u) => {
+  if (!u?.phone) return '';
+  return u.country_code && u.country_code !== '+91' ? `${u.country_code}${u.phone}` : u.phone;
+};
 const EMPTY_APP = {
   full_name: '',
   email: '',
@@ -21,18 +25,12 @@ const EMPTY_APP = {
 };
 
 export default function ApplyModal({ open, onClose, initialJob = null }) {
-  const { user, ready, googleId, acceptAuth } = useAuth();
+  const { user, ready } = useAuth();
+  const navigate = useNavigate();
   const [jobs, setJobs] = useState([]);
   const [loadingJobs, setLoadingJobs] = useState(false);
   const [selectedJob, setSelectedJob] = useState(initialJob);
   const [appliedSlugs, setAppliedSlugs] = useState([]);
-
-  // Inline auth state when visitor is not signed in
-  const [authMode, setAuthMode] = useState('register');
-  const [authForm, setAuthForm] = useState({ name: '', email: '', phone: '', password: '' });
-  const [authErrors, setAuthErrors] = useState({});
-  const [authStatus, setAuthStatus] = useState(null);
-  const [authBusy, setAuthBusy] = useState(false);
 
   // Application form state
   const [form, setForm] = useState(EMPTY_APP);
@@ -46,8 +44,6 @@ export default function ApplyModal({ open, onClose, initialJob = null }) {
     setSelectedJob(initialJob || null);
     setStatus(null);
     setErrors({});
-    setAuthStatus(null);
-    setAuthErrors({});
     setLoadingJobs(true);
     api
       .getJobs()
@@ -62,6 +58,18 @@ export default function ApplyModal({ open, onClose, initialJob = null }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [open, initialJob, onClose]);
 
+  // Applying needs an account: send signed-out visitors to the sign-in page, then bring them back.
+  useEffect(() => {
+    if (!open || !selectedJob || !ready || user) return;
+    onClose();
+    navigate('/signin', {
+      state: {
+        from: `/careers/apply/${selectedJob.slug}`,
+        prompt: `Please sign in to apply for ${selectedJob.title}. New here? Sign up first.`
+      }
+    });
+  }, [open, selectedJob, ready, user, navigate, onClose]);
+
   useEffect(() => {
     if (!open || !user) {
       setAppliedSlugs([]);
@@ -71,7 +79,7 @@ export default function ApplyModal({ open, onClose, initialJob = null }) {
       ...prev,
       full_name: prev.full_name || user.name || '',
       email: prev.email || user.email || '',
-      phone: prev.phone || user.phone || ''
+      phone: prev.phone || accountPhone(user)
     }));
     api
       .getMyApplications()
@@ -79,61 +87,7 @@ export default function ApplyModal({ open, onClose, initialJob = null }) {
       .catch(() => {});
   }, [open, user]);
 
-  if (!open) return null;
-
-  const isRegister = authMode === 'register';
-
-  const handleAuthSubmit = async (e) => {
-    e.preventDefault();
-    setAuthStatus(null);
-    const er = {};
-    if (isRegister && authForm.name.trim().length < 2) er.name = 'Enter your full name.';
-    if (!isEmail(authForm.email)) er.email = 'Enter a valid email address.';
-    if (isRegister && !normalizePhone(authForm.phone)) er.phone = 'Enter a valid 10-digit mobile number.';
-    if (isRegister) {
-      const pw = passwordProblem(authForm.password);
-      if (pw) er.password = pw;
-    } else if (!authForm.password) {
-      er.password = 'Enter your password.';
-    }
-    if (Object.keys(er).length > 0) {
-      setAuthErrors(er);
-      return;
-    }
-
-    setAuthBusy(true);
-    try {
-      const res = isRegister
-        ? await api.register({
-            name: authForm.name.trim(),
-            email: authForm.email.trim(),
-            phone: authForm.phone.trim(),
-            password: authForm.password
-          })
-        : await api.login({
-            email: authForm.email.trim(),
-            password: authForm.password
-          });
-      acceptAuth(res);
-    } catch (err) {
-      setAuthStatus({ type: 'error', text: err.message || 'Authentication failed.' });
-    } finally {
-      setAuthBusy(false);
-    }
-  };
-
-  const handleGoogleCredential = async (credential) => {
-    setAuthStatus(null);
-    setAuthBusy(true);
-    try {
-      const res = await api.googleLogin(credential);
-      acceptAuth(res);
-    } catch (err) {
-      setAuthStatus({ type: 'error', text: err.message || 'Google sign-in failed.' });
-    } finally {
-      setAuthBusy(false);
-    }
-  };
+  if (!open || (selectedJob && ready && !user)) return null;
 
   const handleField = (key) => (e) => {
     setForm((prev) => ({ ...prev, [key]: e.target.value }));
@@ -147,7 +101,7 @@ export default function ApplyModal({ open, onClose, initialJob = null }) {
 
     if (form.full_name.trim().length < 2) localErrors.full_name = 'Enter your full name.';
     if (!isEmail(form.email)) localErrors.email = 'Enter a valid email address.';
-    if (!normalizePhone(form.phone)) localErrors.phone = 'Enter a valid 10-digit mobile number.';
+    if (!normalizeContactPhone(form.phone)) localErrors.phone = 'Enter a valid 10-digit mobile number.';
     if (!form.location.trim()) localErrors.location = 'Enter your current location.';
     const exp = Number(form.experience_years);
     if (form.experience_years === '' || !Number.isFinite(exp) || exp < 0 || exp > 50) {
@@ -183,7 +137,7 @@ export default function ApplyModal({ open, onClose, initialJob = null }) {
         ...EMPTY_APP,
         full_name: user?.name || '',
         email: user?.email || '',
-        phone: user?.phone || ''
+        phone: accountPhone(user)
       });
       setResumeFile(null);
       setErrors({});
@@ -254,139 +208,6 @@ export default function ApplyModal({ open, onClose, initialJob = null }) {
           </div>
         ) : !ready ? (
           <p>Checking your session...</p>
-        ) : !user ? (
-          <div>
-            <p style={{ fontSize: 14, marginBottom: 14 }}>
-              Create an account or sign in to apply for <strong>{selectedJob.title}</strong> and track your application status.
-            </p>
-
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: '1fr 1fr',
-                gap: 6,
-                background: 'var(--bg)',
-                padding: 4,
-                borderRadius: 10,
-                marginBottom: 16
-              }}
-            >
-              <button
-                type="button"
-                onClick={() => {
-                  setAuthMode('register');
-                  setAuthErrors({});
-                  setAuthStatus(null);
-                }}
-                style={{
-                  padding: '8px 12px',
-                  border: 0,
-                  borderRadius: 8,
-                  fontWeight: 600,
-                  fontSize: 13.5,
-                  cursor: 'pointer',
-                  background: isRegister ? '#ffffff' : 'transparent',
-                  color: isRegister ? 'var(--ink)' : 'var(--muted)'
-                }}
-              >
-                Register
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setAuthMode('login');
-                  setAuthErrors({});
-                  setAuthStatus(null);
-                }}
-                style={{
-                  padding: '8px 12px',
-                  border: 0,
-                  borderRadius: 8,
-                  fontWeight: 600,
-                  fontSize: 13.5,
-                  cursor: 'pointer',
-                  background: !isRegister ? '#ffffff' : 'transparent',
-                  color: !isRegister ? 'var(--ink)' : 'var(--muted)'
-                }}
-              >
-                Sign in
-              </button>
-            </div>
-
-            <GoogleSignInButton clientId={googleId} onCredential={handleGoogleCredential} />
-
-            <form className="form-grid" onSubmit={handleAuthSubmit} noValidate>
-              {isRegister && (
-                <div className="field">
-                  <label htmlFor="modal-auth-name">Full Name *</label>
-                  <input
-                    id="modal-auth-name"
-                    type="text"
-                    placeholder="Your full name"
-                    value={authForm.name}
-                    onChange={(e) => setAuthForm((p) => ({ ...p, name: e.target.value }))}
-                  />
-                  {authErrors.name && <div className="field__error">{authErrors.name}</div>}
-                </div>
-              )}
-
-              <div className={isRegister ? 'form-row-2' : ''}>
-                <div className="field">
-                  <label htmlFor="modal-auth-email">Email *</label>
-                  <input
-                    id="modal-auth-email"
-                    type="email"
-                    placeholder="you@gmail.com"
-                    value={authForm.email}
-                    onChange={(e) => setAuthForm((p) => ({ ...p, email: e.target.value }))}
-                  />
-                  {authErrors.email && <div className="field__error">{authErrors.email}</div>}
-                </div>
-
-                {isRegister && (
-                  <div className="field">
-                    <label htmlFor="modal-auth-phone">Mobile Number *</label>
-                    <input
-                      id="modal-auth-phone"
-                      type="tel"
-                      inputMode="numeric"
-                      placeholder="10-digit mobile number"
-                      value={authForm.phone}
-                      onChange={(e) => setAuthForm((p) => ({ ...p, phone: e.target.value }))}
-                    />
-                    {authErrors.phone && <div className="field__error">{authErrors.phone}</div>}
-                  </div>
-                )}
-              </div>
-
-              <div className="field">
-                <label htmlFor="modal-auth-password">Password *</label>
-                <input
-                  id="modal-auth-password"
-                  type="password"
-                  placeholder={isRegister ? 'At least 8 chars, letters & numbers' : 'Password'}
-                  value={authForm.password}
-                  onChange={(e) => setAuthForm((p) => ({ ...p, password: e.target.value }))}
-                />
-                {authErrors.password && <div className="field__error">{authErrors.password}</div>}
-              </div>
-
-              {authStatus && (
-                <div className="alert alert--error" role="status">
-                  {authStatus.text}
-                </div>
-              )}
-
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'space-between' }}>
-                <Button variant="secondary" size="sm" onClick={() => setSelectedJob(null)}>
-                  Back to Roles
-                </Button>
-                <Button type="submit" variant="primary" size="sm" disabled={authBusy}>
-                  {authBusy ? 'Please wait...' : isRegister ? 'Create account & Continue' : 'Sign in & Continue'}
-                </Button>
-              </div>
-            </form>
-          </div>
         ) : alreadyApplied ? (
           <div style={{ display: 'grid', gap: 16 }}>
             <div className="alert alert--success" role="status">

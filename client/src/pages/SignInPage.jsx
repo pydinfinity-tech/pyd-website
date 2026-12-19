@@ -2,262 +2,197 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { api } from '../api/client';
 import { useAuth } from '../context/AuthContext';
-import { isEmail, normalizePhone, passwordProblem } from '../utils/validators';
+import { COUNTRIES, PHONE_RULES, ROLES, isEmail, passwordProblem } from '../utils/validators';
 import Seo from '../components/Seo';
 import Button from '../components/Button';
+import PasswordField from '../components/PasswordField';
 import GoogleSignInButton from '../components/GoogleSignInButton';
 
-export default function SignInPage() {
+const EMPTY = { name: '', email: '', country_code: '+91', phone: '', password: '', confirm_password: '', role: '' };
+
+/** One component for both /signin and /signup. */
+export default function SignInPage({ mode = 'login' }) {
   const { user, ready, googleId, acceptAuth } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const redirectTo = location.state?.from || '/my-applications';
-
-  const [mode, setMode] = useState(location.state?.mode === 'register' ? 'register' : 'login');
-  const [form, setForm] = useState({ name: '', email: '', phone: '', password: '' });
-  const [errors, setErrors] = useState({});
-  const [message, setMessage] = useState(null);
-  const [busy, setBusy] = useState(false);
-
+  const redirectTo = location.state?.from || '/careers';
   const isRegister = mode === 'register';
 
+  const [form, setForm] = useState(EMPTY);
+  const [errors, setErrors] = useState({});
+  const [message, setMessage] = useState('');
+  const [busy, setBusy] = useState(false);
+
   useEffect(() => {
-    if (ready && user) {
-      navigate(redirectTo, { replace: true });
-    }
+    if (ready && user) navigate(redirectTo, { replace: true });
   }, [ready, user, navigate, redirectTo]);
 
-  const handleChange = (key) => (e) => {
+  const reset = () => {
+    setForm(EMPTY);
+    setErrors({});
+    setMessage('');
+  };
+
+  useEffect(reset, [mode]);
+
+  const set = (key) => (e) => {
     setForm((prev) => ({ ...prev, [key]: e.target.value }));
     if (errors[key]) setErrors((prev) => ({ ...prev, [key]: '' }));
   };
 
+  const validate = () => {
+    const er = {};
+    if (!isEmail(form.email)) er.email = 'Please enter a valid email address.';
+    if (!isRegister) {
+      if (!form.password) er.password = 'Enter your password.';
+      return er;
+    }
+    if (form.name.trim().length < 2) er.name = 'Please enter your full name.';
+    const phone = form.phone.replace(/[\s\-()]/g, '');
+    if (!PHONE_RULES[form.country_code].test(phone)) {
+      er.phone = form.country_code === '+91' ? 'Enter a valid 10-digit mobile number.' : 'Enter a valid mobile number for this country.';
+    }
+    const pw = passwordProblem(form.password);
+    if (pw) er.password = pw;
+    if (!form.confirm_password) er.confirm_password = 'Please re-enter your password.';
+    else if (form.confirm_password !== form.password) er.confirm_password = 'Passwords do not match.';
+    if (!form.role) er.role = 'Please select your role.';
+    return er;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setMessage(null);
-    const localErrors = {};
-
-    if (isRegister && form.name.trim().length < 2) {
-      localErrors.name = 'Please enter your full name.';
-    }
-    if (!isEmail(form.email)) {
-      localErrors.email = 'Please enter a valid email address.';
-    }
-    if (isRegister && !normalizePhone(form.phone)) {
-      localErrors.phone = 'Enter a valid 10-digit mobile number.';
-    }
-    if (isRegister) {
-      const pwErr = passwordProblem(form.password);
-      if (pwErr) localErrors.password = pwErr;
-    } else if (!form.password) {
-      localErrors.password = 'Enter your password.';
-    }
-
-    if (Object.keys(localErrors).length > 0) {
-      setErrors(localErrors);
-      return;
-    }
+    setMessage('');
+    const er = validate();
+    setErrors(er);
+    if (Object.keys(er).length > 0) return;
 
     setBusy(true);
     try {
       const res = isRegister
-        ? await api.register({
-            name: form.name.trim(),
-            email: form.email.trim(),
-            phone: form.phone.trim(),
-            password: form.password
-          })
-        : await api.login({
-            email: form.email.trim(),
-            password: form.password
-          });
+        ? await api.register({ ...form, name: form.name.trim(), email: form.email.trim() })
+        : await api.login({ email: form.email.trim(), password: form.password });
       acceptAuth(res);
       navigate(redirectTo, { replace: true });
     } catch (err) {
-      setMessage({ ok: false, text: err.message || 'Authentication failed. Please try again.' });
+      setMessage(err.message || 'Something went wrong. Please try again.');
     } finally {
       setBusy(false);
     }
   };
 
   const handleGoogleCredential = async (credential) => {
-    setMessage(null);
+    setMessage('');
     setBusy(true);
     try {
-      const res = await api.googleLogin(credential);
-      acceptAuth(res);
+      acceptAuth(await api.googleLogin(credential));
       navigate(redirectTo, { replace: true });
     } catch (err) {
-      setMessage({ ok: false, text: err.message || 'Google sign-in failed. Please try again.' });
+      setMessage(err.message || 'Google sign-in failed. Please try again.');
     } finally {
       setBusy(false);
     }
   };
 
+  const field = (key, label, props) => (
+    <div className="field">
+      <label htmlFor={`auth-${key}`}>{label}</label>
+      <input id={`auth-${key}`} value={form[key]} onChange={set(key)} {...props} />
+      {errors[key] && <div className="field__error">{errors[key]}</div>}
+    </div>
+  );
+
   return (
     <div className="route-fade">
       <Seo
-        title="Sign In | Pydinfinity Solutions LLP"
-        description="Sign in or create an account with Pydinfinity Solutions LLP to apply for careers and track your applications."
-        canonicalPath="/signin"
+        title={`${isRegister ? 'Sign Up' : 'Sign In'} | Pydinfinity Solutions LLP`}
+        description="Sign in or sign up with Pydinfinity Solutions LLP to apply for careers and track your applications."
+        canonicalPath={isRegister ? '/signup' : '/signin'}
       />
 
-      <section className="band band--soft" style={{ minHeight: '72vh', display: 'flex', alignItems: 'center' }}>
-        <div className="container" style={{ maxWidth: 460 }}>
-          <div
-            className="card"
-            style={{
-              background: '#ffffff',
-              padding: 34,
-              borderRadius: 18,
-              border: '1px solid var(--line)',
-              boxShadow: 'var(--shadow-card)'
-            }}
-          >
-            <h1 style={{ fontSize: 28, marginBottom: 8 }}>
-              {isRegister ? 'Create your account' : 'Sign in'}
-            </h1>
-            <p style={{ fontSize: 14.5, marginBottom: 18 }}>
-              {location.state?.prompt ||
-                (isRegister
-                  ? 'Register to apply for open roles and track your applications.'
-                  : 'Access your applications, career profile, and updates.')}
-            </p>
+      <section className="band band--soft auth-band">
+        <div className={`auth-card${isRegister ? ' auth-card--wide' : ''}`}>
+          <h1>{isRegister ? 'Sign up' : 'Sign in'}</h1>
+          <p className="auth-card__sub">
+            {location.state?.prompt ||
+              (isRegister ? 'Create your account to apply for open roles.' : 'Sign in to apply for jobs and track your applications.')}
+          </p>
 
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: '1fr 1fr',
-                gap: 6,
-                background: 'var(--bg)',
-                padding: 4,
-                borderRadius: 10,
-                marginBottom: 18
-              }}
-            >
-              <button
-                type="button"
-                onClick={() => {
-                  setMode('login');
-                  setErrors({});
-                  setMessage(null);
-                }}
-                style={{
-                  padding: '9px 12px',
-                  border: 0,
-                  borderRadius: 8,
-                  fontWeight: 600,
-                  fontSize: 14,
-                  cursor: 'pointer',
-                  background: !isRegister ? '#ffffff' : 'transparent',
-                  color: !isRegister ? 'var(--ink)' : 'var(--muted)',
-                  boxShadow: !isRegister ? '0 1px 4px rgba(15, 23, 42, 0.12)' : 'none'
-                }}
-              >
-                Sign in
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMode('register');
-                  setErrors({});
-                  setMessage(null);
-                }}
-                style={{
-                  padding: '9px 12px',
-                  border: 0,
-                  borderRadius: 8,
-                  fontWeight: 600,
-                  fontSize: 14,
-                  cursor: 'pointer',
-                  background: isRegister ? '#ffffff' : 'transparent',
-                  color: isRegister ? 'var(--ink)' : 'var(--muted)',
-                  boxShadow: isRegister ? '0 1px 4px rgba(15, 23, 42, 0.12)' : 'none'
-                }}
-              >
-                Register
-              </button>
-            </div>
+          <GoogleSignInButton clientId={googleId} onCredential={handleGoogleCredential} />
 
-            <GoogleSignInButton clientId={googleId} onCredential={handleGoogleCredential} />
+          <form className="form-grid" onSubmit={handleSubmit} noValidate>
+            {isRegister && field('name', 'Full Name', { type: 'text', placeholder: 'Your full name', autoComplete: 'name' })}
+            {field('email', 'Email', { type: 'email', placeholder: 'you@gmail.com', autoComplete: 'email' })}
 
-            <form className="form-grid" onSubmit={handleSubmit} noValidate>
-              {isRegister && (
-                <div className="field">
-                  <label htmlFor="signin-name">Full Name</label>
-                  <input
-                    id="signin-name"
-                    type="text"
-                    required
-                    placeholder="Your full name"
-                    autoComplete="name"
-                    value={form.name}
-                    onChange={handleChange('name')}
-                  />
-                  {errors.name && <div className="field__error">{errors.name}</div>}
-                </div>
-              )}
-
+            {isRegister && (
               <div className="field">
-                <label htmlFor="signin-email">Email</label>
-                <input
-                  id="signin-email"
-                  type="email"
-                  required
-                  placeholder="you@gmail.com"
-                  autoComplete="email"
-                  value={form.email}
-                  onChange={handleChange('email')}
-                />
-                {errors.email && <div className="field__error">{errors.email}</div>}
-              </div>
-
-              {isRegister && (
-                <div className="field">
-                  <label htmlFor="signin-phone">Mobile Number</label>
+                <label htmlFor="auth-phone">Mobile Number</label>
+                <div className="phone-row">
+                  <select aria-label="Country code" value={form.country_code} onChange={set('country_code')}>
+                    {COUNTRIES.map(([code, name]) => (
+                      <option key={code} value={code}>{`${code} ${name}`}</option>
+                    ))}
+                  </select>
                   <input
-                    id="signin-phone"
+                    id="auth-phone"
                     type="tel"
                     inputMode="numeric"
-                    required
-                    placeholder="10-digit mobile number"
-                    autoComplete="tel"
+                    placeholder="Mobile number"
+                    autoComplete="tel-national"
                     value={form.phone}
-                    onChange={handleChange('phone')}
+                    onChange={set('phone')}
                   />
-                  {errors.phone && <div className="field__error">{errors.phone}</div>}
                 </div>
-              )}
-
-              <div className="field">
-                <label htmlFor="signin-password">Password</label>
-                <input
-                  id="signin-password"
-                  type="password"
-                  required
-                  placeholder={isRegister ? 'At least 8 characters, letters & numbers' : '••••••••'}
-                  autoComplete={isRegister ? 'new-password' : 'current-password'}
-                  value={form.password}
-                  onChange={handleChange('password')}
-                />
-                {errors.password && <div className="field__error">{errors.password}</div>}
+                {errors.phone && <div className="field__error">{errors.phone}</div>}
               </div>
+            )}
 
-              {message && (
-                <div className={`alert ${message.ok ? 'alert--success' : 'alert--error'}`} role="status">
-                  {message.text}
+            <PasswordField
+              id="auth-password"
+              label="Password"
+              value={form.password}
+              onChange={set('password')}
+              error={errors.password}
+              placeholder={isRegister ? 'At least 8 characters, letters & numbers' : 'Your password'}
+              autoComplete={isRegister ? 'new-password' : 'current-password'}
+            />
+
+            {isRegister && (
+              <>
+                <PasswordField
+                  id="auth-confirm"
+                  label="Confirm Password"
+                  value={form.confirm_password}
+                  onChange={set('confirm_password')}
+                  error={errors.confirm_password}
+                  placeholder="Re-enter password"
+                  autoComplete="new-password"
+                />
+                <div className="field">
+                  <label htmlFor="auth-role">Role</label>
+                  <select id="auth-role" value={form.role} onChange={set('role')}>
+                    <option value="">Select your role</option>
+                    {ROLES.map((r) => <option key={r}>{r}</option>)}
+                  </select>
+                  {errors.role && <div className="field__error">{errors.role}</div>}
                 </div>
-              )}
+              </>
+            )}
 
-              <Button type="submit" variant="primary" style={{ width: '100%' }} disabled={busy}>
-                {busy ? 'Please wait...' : isRegister ? 'Create account' : 'Sign in'}
-              </Button>
-            </form>
+            {message && <div className="alert alert--error" role="alert">{message}</div>}
 
-            <div style={{ marginTop: 18, fontSize: 13.5, textAlign: 'center', color: 'var(--muted)' }}>
-              Need project help? <Link to="/contact">Contact our Chennai team →</Link>
+            <div className="auth-actions">
+              <Button type="submit" variant="primary" disabled={busy}>{busy ? 'Please wait...' : 'Submit'}</Button>
+              <Button type="button" variant="secondary" onClick={reset} disabled={busy}>Reset</Button>
             </div>
-          </div>
+          </form>
+
+          <p className="auth-card__switch">
+            {isRegister ? 'Already have an account? ' : 'New here? '}
+            <Link to={isRegister ? '/signin' : '/signup'} state={{ from: location.state?.from }}>
+              {isRegister ? 'Sign in' : 'Sign up'}
+            </Link>
+          </p>
         </div>
       </section>
     </div>

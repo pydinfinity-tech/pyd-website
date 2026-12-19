@@ -146,9 +146,14 @@ export default function MobileDrawer({
               </Button>
             </>
           ) : (
-            <Button variant="outline-nav" to="/signin" onClick={onClose} style={{ width: '100%' }}>
-              Sign in
-            </Button>
+            <>
+              <Button variant="outline-nav" to="/signin" onClick={onClose} style={{ width: '100%' }}>
+                Sign in
+              </Button>
+              <Button variant="outline-nav" to="/signup" onClick={onClose} style={{ width: '100%' }}>
+                Sign up
+              </Button>
+            </>
           )}
           <Button variant="primary" to="/contact" onClick={onClose} style={{ width: '100%' }}>
             <PhoneIcon size={15} />

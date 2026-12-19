@@ -31,7 +31,7 @@ const TABLES = [
   `CREATE TABLE IF NOT EXISTS users (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(120) NOT NULL, email VARCHAR(160) NOT NULL UNIQUE, phone VARCHAR(15) NULL,
-    password_hash VARCHAR(100) NULL, google_id VARCHAR(64) NULL UNIQUE, avatar VARCHAR(400) NULL,
+    password_hash VARCHAR(100) NULL, country_code VARCHAR(6) NULL, role VARCHAR(40) NULL, google_id VARCHAR(64) NULL UNIQUE, avatar VARCHAR(400) NULL,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB`,
   `CREATE TABLE IF NOT EXISTS job_applications (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -47,6 +47,15 @@ const TABLES = [
     CONSTRAINT fk_app_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE) ENGINE=InnoDB`
 ];
 
+/** Adds columns introduced after a table was first created, keeping existing rows. */
+async function addMissingColumns(table, columns) {
+  const [rows] = await pool.query('SELECT COLUMN_NAME AS c FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = ? AND TABLE_NAME = ?', [cfg.database, table]);
+  const have = new Set(rows.map((r) => r.c));
+  for (const [name, type] of Object.entries(columns)) {
+    if (!have.has(name)) await pool.query(`ALTER TABLE \`${table}\` ADD COLUMN \`${name}\` ${type}`);
+  }
+}
+
 /** Connects to MySQL, creates the database and tables if missing. Contact form falls back to JSON files if MySQL is unavailable. */
 export async function initDb() {
   try {
@@ -55,6 +64,7 @@ export async function initDb() {
     await boot.end();
     pool = mysql.createPool({ ...cfg, waitForConnections: true, connectionLimit: 10, charset: 'utf8mb4' });
     for (const sql of TABLES) await pool.query(sql);
+    await addMissingColumns('users', { country_code: 'VARCHAR(6) NULL', role: 'VARCHAR(40) NULL' });
     console.log(`[db] MySQL connected: ${cfg.user}@${cfg.host}:${cfg.port}/${cfg.database}`);
   } catch (err) {
     pool = null;

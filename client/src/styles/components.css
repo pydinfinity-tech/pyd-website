@@ -1578,3 +1578,37 @@
   background: var(--bg);
   color: var(--blue-600);
 }
+
+/* sign in / sign up */
+.auth-band { min-height: 72vh; }
+.auth-card { width: min(460px, calc(100% - 32px)); margin-inline: auto; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: 34px 28px; }
+.auth-card--wide { width: min(540px, calc(100% - 32px)); }
+.auth-card h1 { font-size: 28px; margin-bottom: 8px; }
+.auth-card__sub { font-size: 14.5px; margin-bottom: 20px; }
+.auth-card__switch { margin-top: 18px; text-align: center; font-size: 14px; }
+.auth-card__switch a { color: var(--blue-600); font-weight: 600; }
+.auth-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.phone-row { display: grid; grid-template-columns: minmax(110px, 38%) 1fr; gap: 8px; }
+.pw { position: relative; }
+.field .pw input { padding-right: 46px; }
+.pw__eye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; display: grid; place-items: center; border: 0; background: none; color: var(--muted); cursor: pointer; border-radius: 8px; }
+.pw__eye:hover { color: var(--blue-600); }
+
+/* careers search + job detail */
+.job-search { max-width: 440px; margin-bottom: 28px; }
+.job-detail { max-width: 880px; }
+.job-detail__back { display: inline-block; margin-bottom: 16px; color: var(--blue-600); font-weight: 600; }
+.job-detail__card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: clamp(22px, 5vw, 52px); }
+.job-detail__head { text-align: center; }
+.job-detail__head h1 { font-size: clamp(26px, 4vw, 36px); margin-bottom: 6px; }
+.job-detail__badge { display: inline-block; margin: 10px 0 18px; padding: 4px 14px; border-radius: var(--radius-pill); background: var(--blue-50); color: var(--blue-600); font-size: 13px; font-weight: 600; }
+.job-detail__title { margin: 38px 0 16px; padding-top: 24px; border-top: 1px solid var(--line); text-align: center; font-size: 17px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.job-detail__card h3 { margin: 24px 0 10px; font-size: 18px; }
+.job-detail__card ul { padding-left: 20px; list-style: disc; display: grid; gap: 6px; color: var(--muted); }
+.job-detail__skills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.job-detail__skills span { border: 1px solid var(--line); border-radius: 8px; padding: 7px 14px; font-size: 13.5px; background: var(--card-soft); }
+.job-detail__apply { display: flex; justify-content: center; margin-top: 28px; }
+.job-detail__info { display: grid; gap: 10px; margin: 0; }
+.job-detail__info div { display: grid; grid-template-columns: minmax(130px, 40%) 1fr; gap: 12px; font-size: 14px; }
+.job-detail__info dt { color: var(--muted); }
+.job-detail__info dd { margin: 0; font-weight: 600; }
