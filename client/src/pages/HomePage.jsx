@@ -2,35 +2,33 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client';
 import {
-  FALLBACK_CAREERS,
   FALLBACK_HOME_FAQS,
   FALLBACK_PORTFOLIO,
   FALLBACK_TESTIMONIALS
 } from '../data/fallbackContent';
 import Seo from '../components/Seo';
 import Hero from '../components/Hero';
-import ServiceCard from '../components/ServiceCard';
+import { PROMISES } from '../components/AboutHighlights';
+import CareersBanner from '../components/CareersBanner';
+import ServicesShowcase from '../components/ServicesShowcase';
 import TechArcRibbon from '../components/TechArcRibbon';
 import TestimonialSlider from '../components/TestimonialSlider';
+import WorksCarousel from '../components/WorksCarousel';
 import ContactSection from '../components/ContactSection';
 import AddressMap from '../components/AddressMap';
 import ImageSlot from '../components/ImageSlot';
 import Button from '../components/Button';
-import { ArrowRightIcon } from '../components/Icons';
 
 export default function HomePage({ services }) {
   const [projects, setProjects] = useState(FALLBACK_PORTFOLIO);
   const [testimonials, setTestimonials] = useState(FALLBACK_TESTIMONIALS);
-  const [jobs, setJobs] = useState(FALLBACK_CAREERS);
   const [selectedProject, setSelectedProject] = useState(null);
 
   useEffect(() => {
     api.getPortfolio(false).then((r) => r.projects?.length && setProjects(r.projects)).catch(() => {});
     api.getTestimonials().then((r) => r.testimonials?.length && setTestimonials(r.testimonials)).catch(() => {});
-    api.getJobs().then((r) => r.jobs?.length && setJobs(r.jobs)).catch(() => {});
   }, []);
 
-  const topFourServices = services.slice(0, 4);
 
   return (
     <div className="route-fade">
@@ -46,156 +44,88 @@ export default function HomePage({ services }) {
 
       {/* 2. Flowy Tech Icon Ribbon */}
       <section className="tech-flow-band" aria-label="Technologies and capabilities">
-        <div className="container">
-          <TechArcRibbon flow />
-        </div>
+        <TechArcRibbon />
       </section>
 
-      {/* 3. Our Services / Growth based services (White) */}
-      <section id="services" className="band band--white">
+      {/* 3. About us */}
+      <section id="about" className="band about-band">
         <div className="container">
-          <div className="section-header">
-            <span className="eyebrow">Our services</span>
-            <h2>Growth based services</h2>
-          </div>
-
-          <div className="services-grid-4">
-            {topFourServices.map((service) => (
-              <ServiceCard key={service.slug} service={service} />
-            ))}
-          </div>
-
-          <div style={{ textAlign: 'center', marginTop: 34 }}>
-            <Link to="/services" style={{ fontWeight: 600, fontSize: 15 }}>
-              Explore all {services.length} services →
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Portfolio / Our previous works (Dark Navy, 3x2 RGB Image Slots) */}
-      <section id="portfolio" className="band band--navy">
-        <div className="container">
-          <div className="section-header">
-            <span className="eyebrow">Portfolio</span>
-            <h2>Our previous works</h2>
-          </div>
-
-          <div className="portfolio-grid-3">
-            {projects.slice(0, 6).map((project, idx) => (
-              <button
-                key={project.id || project.name}
-                type="button"
-                className="portfolio-tile"
-                data-rgb-slot={`portfolio-${idx + 1}`}
-                onClick={() => setSelectedProject(project)}
-              >
-                <img
-                  src={project.image_url}
-                  alt={`${project.name} — ${project.category}`}
-                  loading="lazy"
-                  width="800"
-                  height="600"
-                />
-                <div className="portfolio-tile__overlay">
-                  <div className="portfolio-tile__cat">{project.category}</div>
-                  <div className="portfolio-tile__name">{project.name}</div>
-                </div>
-              </button>
-            ))}
-          </div>
-
-          <div style={{ textAlign: 'center', marginTop: 38 }}>
-            <Button variant="primary" to="/portfolio">
-              <span>View more</span>
-              <ArrowRightIcon size={16} />
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. About us / Why we are best (White, 3-photo RGB Collage + Vision & Mission) */}
-      <section id="about" className="band band--white">
-        <div className="container">
-          <div className="grid-12" style={{ alignItems: 'center' }}>
-            <div className="col-12 col-lg-6">
-              <div className="about-collage">
-                <div className="about-collage__left">
-                  <ImageSlot
-                    src="/images/slots/about-1.jpg"
-                    alt="PYD UX designers sketching wireframes"
-                    slotName="about-1"
-                    className="about-collage__slot"
-                    width={600}
-                    height={450}
-                  />
-                  <ImageSlot
-                    src="/images/slots/about-3.jpg"
-                    alt="PYD studio meeting room in Chennai"
-                    slotName="about-3"
-                    className="about-collage__slot"
-                    width={600}
-                    height={360}
-                  />
-                </div>
+          <div className="about-layout">
+            <div className="about-collage">
+              <ImageSlot
+                src="/images/slots/about-2.jpg"
+                alt="PYD engineers collaborating on code"
+                slotName="about-2"
+                className="about-collage__slot about-collage__slot--wide"
+                width={900}
+                height={560}
+              />
+              <div className="about-collage__bottom">
                 <ImageSlot
-                  src="/images/slots/about-2.jpg"
-                  alt="PYD engineers collaborating on code"
-                  slotName="about-2"
-                  className="about-collage__slot about-collage__slot--tall"
+                  src="/images/slots/about-1.jpg"
+                  alt="PYD designers sketching wireframes"
+                  slotName="about-1"
+                  className="about-collage__slot"
                   width={600}
-                  height={800}
+                  height={400}
+                />
+                <ImageSlot
+                  src="/images/slots/about-3.jpg"
+                  alt="PYD meeting room in Chennai"
+                  slotName="about-3"
+                  className="about-collage__slot"
+                  width={600}
+                  height={400}
                 />
               </div>
             </div>
 
-            <div className="col-12 col-lg-6">
-              <span className="eyebrow">About us</span>
-              <h2>Why we are best</h2>
-              <p style={{ marginTop: 14 }}>
-                Pydinfinity Solutions LLP combines clean front-end engineering, technical SEO, and measurable digital marketing from our studio in Mogappair, Chennai. Every site is built mobile-first to turn everyday visitors into calls, WhatsApp messages, and quote enquiries.
+            <div className="about-content">
+              <h2 className="about-content__title">We build it, protect it and help it grow.</h2>
+              <p className="about-content__subtitle">
+                A Chennai team for IT, cybersecurity and digital marketing.
               </p>
 
-              <div className="about-feature">
-                <span className="about-feature__icon" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
-                    <circle cx="12" cy="12" r="3" />
-                  </svg>
-                </span>
-                <div>
-                  <h3>Our Vision</h3>
-                  <p style={{ margin: '4px 0 0', fontSize: 14.5 }}>
-                    Empower small and growing businesses across Tamil Nadu and India with enterprise-grade digital presence and transparent ROI.
-                  </p>
-                </div>
-              </div>
+              <ul className="about-promises">
+                {PROMISES.map(({ title, text }) => (
+                  <li key={title} className="about-promises__item">
+                    <strong>{title}</strong>
+                    <span>{text}</span>
+                  </li>
+                ))}
+              </ul>
 
-              <div className="about-feature">
-                <span className="about-feature__icon" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <circle cx="12" cy="12" r="9" />
-                    <circle cx="12" cy="12" r="5" />
-                    <circle cx="12" cy="12" r="1.5" fill="currentColor" />
-                  </svg>
-                </span>
-                <div>
-                  <h3>Our Mission</h3>
-                  <p style={{ margin: '4px 0 0', fontSize: 14.5 }}>
-                    Deliver fast websites, honest search growth, and automated CRM workflows backed by one-working-day local support.
-                  </p>
-                </div>
-              </div>
-
-              <div style={{ marginTop: 28 }}>
-                <Button variant="primary" to="/about">
-                  <span>Read more</span>
-                  <ArrowRightIcon size={16} />
-                </Button>
-              </div>
+              <Button variant="primary" to="/quote" className="about-content__cta">
+                Get a quote
+              </Button>
             </div>
           </div>
         </div>
+      </section>
+
+      {/* 4. Our Services (Dark Navy with White Two-Column Panel) */}
+      <section id="services" className="band band--navy">
+        <div className="container">
+          <div className="section-header services-board__section-header">
+            <h2>Our services</h2>
+          </div>
+
+          <ServicesShowcase />
+        </div>
+      </section>
+
+      {/* 5. Portfolio / Our Works Focus Carousel (White) */}
+      <section id="portfolio" className="band band--white works-section">
+        <div className="container">
+          <div className="section-header works-section__header">
+            <h2>Our Works</h2>
+          </div>
+        </div>
+
+        <WorksCarousel
+          projects={projects}
+          onSelectProject={setSelectedProject}
+        />
       </section>
 
       {/* 6. Testimonial / What our clients say */}
@@ -210,43 +140,10 @@ export default function HomePage({ services }) {
         </div>
       </section>
 
-      {/* 7. Careers / Find your opportunity */}
-      <section id="careers" className="band band--white">
-        <div className="container">
-          <div className="section-header">
-            <span className="eyebrow">Careers</span>
-            <h2>Find your opportunity</h2>
-          </div>
-
-          <div className="careers-grid-3">
-            {jobs.slice(0, 3).map((job, idx) => (
-              <article key={job.id || job.title} className="career-card">
-                <ImageSlot
-                  src={job.image_url || `/images/slots/career-${(idx % 3) + 1}.jpg`}
-                  alt={job.title}
-                  slotName={`career-${idx + 1}`}
-                  className="career-card__img"
-                  width={720}
-                  height={480}
-                />
-                <div className="career-card__meta">
-                  <span>{job.author || 'PYD Hiring Team'}</span>
-                  <span>{job.published_date || 'Open Role'}</span>
-                </div>
-                <h3 className="career-card__title">{job.title}</h3>
-                <Link to={`/careers/${job.slug}`} style={{ fontWeight: 600, fontSize: 13.5, color: 'var(--blue-600)' }}>
-                  View details ›
-                </Link>
-              </article>
-            ))}
-          </div>
-
-          <div style={{ textAlign: 'center', marginTop: 38 }}>
-            <Button variant="primary" to="/careers">
-              <span>Read more</span>
-              <ArrowRightIcon size={16} />
-            </Button>
-          </div>
+      {/* 7. Careers Banner */}
+      <section id="careers" className="band careers-banner-band" aria-labelledby="careers-heading">
+        <div className="container careers-banner-band__container">
+          <CareersBanner />
         </div>
       </section>
 
@@ -303,7 +200,7 @@ export default function HomePage({ services }) {
                 Request Similar Project
               </Button>
               <Button variant="secondary" to="/portfolio" onClick={() => setSelectedProject(null)}>
-                All Portfolio Work
+                See All Our Works
               </Button>
             </div>
           </div>

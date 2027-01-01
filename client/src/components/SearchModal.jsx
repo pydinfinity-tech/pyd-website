@@ -20,6 +20,14 @@ export default function SearchModal({ open, onClose, services }) {
     const list = [];
 
     services.forEach((s) => {
+      (s.items || []).forEach((t) => {
+        if (`${t.title} ${t.description}`.toLowerCase().includes(q)) {
+          list.push({ type: 'Service', title: t.title, desc: t.description, to: `/services/${s.slug}?type=${t.slug}` });
+        }
+      });
+    });
+
+    services.forEach((s) => {
       if (!q || s.title.toLowerCase().includes(q) || s.summary.toLowerCase().includes(q)) {
         list.push({ type: 'Service', title: s.title, desc: s.summary, to: `/services/${s.slug}` });
       }
@@ -33,7 +41,7 @@ export default function SearchModal({ open, onClose, services }) {
 
     FALLBACK_CAREERS.forEach((c) => {
       if (!q || c.title.toLowerCase().includes(q) || c.location.toLowerCase().includes(q)) {
-        list.push({ type: 'Career', title: c.title, desc: c.location, to: '/careers' });
+        list.push({ type: 'Career', title: c.title, desc: `${c.kind} · ${c.location}`, to: `/careers/${c.slug}` });
       }
     });
 

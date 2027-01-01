@@ -71,18 +71,18 @@ export default function Footer() {
           <div>
             <div className="footer__heading">Services</div>
             <ul className="footer__list">
-              <li><Link to="/services/website-development" className="footer__link">Website Design &amp; Development</Link></li>
-              <li><Link to="/services/seo" className="footer__link">SEO &amp; Local SEO</Link></li>
-              <li><Link to="/services/ads-and-social-media" className="footer__link">Social Media Marketing</Link></li>
-              <li><Link to="/services/ads-and-social-media" className="footer__link">Google &amp; Meta Ads</Link></li>
-              <li><Link to="/services/support-and-maintenance" className="footer__link">IT Support &amp; Cloud Solutions</Link></li>
+              <li><Link to="/services/it-solutions" className="footer__link">IT Solutions</Link></li>
+              <li><Link to="/services/cybersecurity" className="footer__link">Cybersecurity</Link></li>
+              <li><Link to="/services/digital-marketing" className="footer__link">Digital Marketing</Link></li>
+              <li><Link to="/services/it-solutions?type=ecommerce-websites" className="footer__link">E-commerce Websites</Link></li>
+              <li><Link to="/services/digital-marketing?type=seo" className="footer__link">SEO Services</Link></li>
             </ul>
           </div>
 
           <div>
             <div className="footer__heading">Company</div>
             <ul className="footer__list">
-              <li><Link to="/about" className="footer__link">About Us</Link></li>
+              <li><Link to="/#about" className="footer__link">About Us</Link></li>
               <li><Link to="/portfolio" className="footer__link">Our Work</Link></li>
               <li><Link to="/#testimonials" className="footer__link">Client Stories</Link></li>
               <li><Link to="/careers" className="footer__link">Careers</Link></li>

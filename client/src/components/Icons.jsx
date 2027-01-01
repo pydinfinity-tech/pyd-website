@@ -43,6 +43,20 @@ export function ServiceIcon({ name, size = 38 }) {
   };
 
   switch (name) {
+    case 'shield':
+      return (
+        <svg {...common}>
+          <path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z" />
+          <path d="M8.5 12l2.5 2.5 4.5-5" />
+        </svg>
+      );
+    case 'megaphone':
+      return (
+        <svg {...common}>
+          <path d="M4 10v4h3l9 5V5l-9 5z" />
+          <path d="M19 9.5a4 4 0 0 1 0 5M8 14l1 6h3l-1-5" />
+        </svg>
+      );
     case 'palette':
       return (
         <svg {...common}>

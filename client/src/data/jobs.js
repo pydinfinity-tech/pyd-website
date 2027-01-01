@@ -1,136 +1,97 @@
-// Open positions. Keep slugs in sync with server/src/jobs.js
-const POSTED = '2026-12-15';
-const APPLY_BEFORE = '2027-01-31';
-const FRESHER = '0–2 yrs · Freshers welcome';
-
-const COMMON_QUALS = [
-  'Good communication skills and willingness to learn',
-  'Able to work with a team and meet deadlines'
-];
-
-const make = (slug, title, dept, experience, description, details) => ({
+// Internship and freelance openings only, matched to our services. Keep slugs in sync with server/src/jobs.js
+const make = (slug, title, kind, segment, description, skills, responsibilities, needs) => ({
   id: slug,
   slug,
   title,
-  location: 'Chennai',
-  type: `Full-time · ${experience}`,
-  experience,
-  schedule: 'Full time',
-  author: dept,
-  published_date: 'Full-time',
-  posted: POSTED,
-  applyBefore: APPLY_BEFORE,
+  kind,
+  segment,
+  location: 'Chennai / Remote',
+  type: kind,
+  duration: kind === 'Internship' ? 'Discussed at selection' : 'Project based',
   description,
-  ...details,
-  qualifications: [...details.qualifications, ...COMMON_QUALS]
+  skills,
+  responsibilities,
+  qualifications: [
+    ...needs,
+    kind === 'Internship' ? 'Students and freshers can apply' : 'Able to deliver agreed work on time',
+    'Good communication skills'
+  ]
 });
 
 export const JOB_LIST = [
-  make('junior-python-fullstack-developer', 'Junior Python Full Stack Developer', 'Engineering', FRESHER,
-    'Build web applications with Python on the back end and React on the front end, guided by senior developers.',
-    {
-      responsibilities: ['Develop REST APIs using Python (Django or Flask)', 'Build responsive screens with HTML, CSS, JavaScript and React', 'Write queries for MySQL or PostgreSQL', 'Fix bugs, write unit tests and take part in code reviews'],
-      qualifications: ['Degree in CS / IT / MCA or a related field', 'Good knowledge of Python and OOP', 'Basics of HTML, CSS, JavaScript and SQL', 'Academic or personal projects are a plus'],
-      skills: ['Python', 'Django', 'Flask', 'React', 'JavaScript', 'MySQL', 'Git']
-    }),
-  make('senior-python-fullstack-developer', 'Senior Python Full Stack Developer', 'Engineering', '2+ yrs',
-    'Own the design and delivery of full stack products and guide junior developers.',
-    {
-      responsibilities: ['Design application architecture and database schema', 'Build secure, fast APIs and React front ends', 'Review code and mentor junior developers', 'Deploy and monitor applications in the cloud'],
-      qualifications: ['2+ years of Python full stack experience', 'Strong in Django or FastAPI and React', 'Experience with SQL optimisation and REST design', 'Familiar with Docker and a cloud platform'],
-      skills: ['Python', 'Django', 'FastAPI', 'React', 'PostgreSQL', 'Docker', 'AWS']
-    }),
-  make('django-developer', 'Django Developer', 'Engineering', FRESHER,
-    'Develop and maintain Django applications, admin panels and APIs for client projects.',
-    {
-      responsibilities: ['Build models, views and APIs with Django and DRF', 'Create admin dashboards for clients', 'Integrate payment, email and WhatsApp APIs', 'Keep applications secure and documented'],
-      qualifications: ['Knowledge of Python and the Django framework', 'Understanding of ORM, authentication and migrations', 'Basic SQL and Git'],
-      skills: ['Python', 'Django', 'Django REST Framework', 'MySQL', 'Git']
-    }),
-  make('junior-java-fullstack-developer', 'Junior Java Full Stack Developer', 'Engineering', FRESHER,
-    'Work on Java and Spring Boot services with a React front end.',
-    {
-      responsibilities: ['Develop REST services with Spring Boot', 'Build UI components in React', 'Work with MySQL using JPA / Hibernate', 'Test, debug and document your features'],
-      qualifications: ['Degree in CS / IT / MCA or a related field', 'Good knowledge of Core Java, OOP and collections', 'Basics of HTML, CSS, JavaScript and SQL'],
-      skills: ['Java', 'Spring Boot', 'Hibernate', 'React', 'MySQL', 'Git']
-    }),
-  make('senior-java-fullstack-developer', 'Senior Java Full Stack Developer', 'Engineering', '2+ yrs',
-    'Lead Java full stack modules from design to production.',
-    {
-      responsibilities: ['Design microservices and database models', 'Build and secure Spring Boot APIs', 'Lead code reviews and mentor the team', 'Improve performance and reliability'],
-      qualifications: ['2+ years of Java full stack experience', 'Strong in Spring Boot, JPA and React or Angular', 'Experience with microservices and CI/CD'],
-      skills: ['Java', 'Spring Boot', 'Microservices', 'React', 'MySQL', 'Docker', 'Jenkins']
-    }),
-  make('powerbi-developer', 'Power BI Developer', 'Data', FRESHER,
-    'Turn business data into clear Power BI dashboards and reports.',
-    {
-      responsibilities: ['Build interactive dashboards and reports', 'Model data and write DAX measures', 'Clean and transform data with Power Query', 'Explain insights to clients'],
-      qualifications: ['Knowledge of Power BI Desktop, DAX and Power Query', 'Good SQL and Excel skills', 'Interest in business analytics'],
-      skills: ['Power BI', 'DAX', 'Power Query', 'SQL', 'Excel']
-    }),
-  make('agentic-ai-developer', 'Agentic AI Developer', 'AI', FRESHER,
-    'Build AI agents and chatbots that use LLMs to complete real business tasks.',
-    {
-      responsibilities: ['Build agent workflows with LangChain or LangGraph', 'Create RAG pipelines over client documents', 'Connect agents to APIs, CRMs and WhatsApp', 'Test agent quality and control cost'],
-      qualifications: ['Good Python programming skills', 'Understanding of LLMs, prompts and embeddings', 'At least one AI project you can demonstrate'],
-      skills: ['Python', 'LLMs', 'LangChain', 'LangGraph', 'RAG', 'Vector DB', 'FastAPI']
-    }),
-  make('nodejs-backend-developer', 'Node.js Backend Developer', 'Engineering', FRESHER,
-    'Build APIs and integrations with Node.js, Express and MySQL.',
-    {
-      responsibilities: ['Develop REST APIs with Express', 'Design MySQL tables and queries', 'Add authentication and validation', 'Integrate third-party services'],
-      qualifications: ['Good knowledge of JavaScript and Node.js', 'Basic SQL and REST concepts', 'Familiar with Git'],
-      skills: ['Node.js', 'Express', 'JavaScript', 'MySQL', 'REST API', 'Git']
-    }),
-  make('junior-data-analyst', 'Junior Data Analyst', 'Data', FRESHER,
-    'Collect, clean and analyse data to support marketing and business decisions.',
-    {
-      responsibilities: ['Prepare and clean datasets', 'Write SQL queries and Excel reports', 'Create charts and weekly summaries', 'Track campaign performance'],
-      qualifications: ['Any degree with good analytical skills', 'Knowledge of SQL and Excel', 'Python or Power BI is a plus'],
-      skills: ['SQL', 'Excel', 'Python', 'Power BI', 'Statistics']
-    }),
-  make('qa-test-engineer', 'QA / Software Test Engineer', 'Quality', FRESHER,
-    'Make sure every release works well through manual and automated testing.',
-    {
-      responsibilities: ['Write test cases and test plans', 'Run functional, regression and mobile tests', 'Report and track bugs', 'Automate repeat tests with Selenium or Playwright'],
-      qualifications: ['Understanding of SDLC and testing types', 'Attention to detail', 'Basic programming knowledge is a plus'],
-      skills: ['Manual Testing', 'Selenium', 'Playwright', 'Postman', 'SQL']
-    })
+  make('web-development-intern', 'Web & E-commerce Development Intern', 'Internship', 'it-solutions',
+    'Learn to build real business websites and online stores.',
+    ['HTML', 'CSS', 'JavaScript', 'React'],
+    ['Build web pages with guidance from developers', 'Fix bugs and test on different screens', 'Help set up product pages'],
+    ['Basics of HTML, CSS and JavaScript']),
+  make('mobile-app-intern', 'Mobile App Development Intern', 'Internship', 'it-solutions',
+    'Help build and test mobile app screens.',
+    ['React Native', 'JavaScript', 'APIs'],
+    ['Build app screens', 'Connect screens to APIs', 'Test on real devices'],
+    ['Basics of JavaScript or mobile development']),
+  make('cloud-devops-intern', 'Cloud & DevOps Intern', 'Internship', 'it-solutions',
+    'Get hands-on with servers, deployments and monitoring.',
+    ['Linux', 'Git', 'Docker', 'Cloud'],
+    ['Help with deployments', 'Watch server health', 'Write setup notes'],
+    ['Basics of Linux and networking']),
+  make('freelance-web-developer', 'Freelance Web & E-commerce Developer', 'Freelance', 'it-solutions',
+    'Take up website and online store projects.',
+    ['React', 'Node.js', 'WordPress', 'Shopify'],
+    ['Deliver websites and stores to the agreed scope', 'Integrate payments and forms', 'Hand over clean code'],
+    ['Previous websites you can show']),
+  make('freelance-app-developer', 'Freelance Mobile App Developer', 'Freelance', 'it-solutions',
+    'Build first versions of mobile apps for our clients.',
+    ['React Native', 'Flutter', 'APIs'],
+    ['Build and release app features', 'Integrate back-end services', 'Fix issues after release'],
+    ['Apps you have built earlier']),
+  make('freelance-automation-specialist', 'Freelance CRM & Automation Specialist', 'Freelance', 'it-solutions',
+    'Connect CRMs, WhatsApp and email workflows.',
+    ['n8n', 'Zoho', 'HubSpot', 'APIs'],
+    ['Set up CRM pipelines', 'Build automation workflows', 'Monitor and fix failures'],
+    ['Experience with a CRM or automation tool']),
+  make('cybersecurity-intern', 'Cybersecurity Intern', 'Internship', 'cybersecurity',
+    'Learn security checks on systems we are authorised to test.',
+    ['Networking', 'Linux', 'OWASP'],
+    ['Assist with security reviews', 'Check backups and updates', 'Help write findings'],
+    ['Interest in security and basic networking']),
+  make('freelance-security-tester', 'Freelance Vulnerability Tester', 'Freelance', 'cybersecurity',
+    'Run authorised vulnerability assessments and report fixes.',
+    ['VAPT', 'OWASP', 'Burp Suite'],
+    ['Test only the agreed, authorised assets', 'Write clear findings', 'Recommend fixes'],
+    ['Practical vulnerability testing experience']),
+  make('freelance-security-trainer', 'Freelance Security Awareness Trainer', 'Freelance', 'cybersecurity',
+    'Teach client teams to spot phishing and handle data safely.',
+    ['Training', 'Phishing', 'Data Safety'],
+    ['Run staff awareness sessions', 'Prepare simple checklists', 'Collect feedback'],
+    ['Comfortable presenting to groups']),
+  make('seo-intern', 'SEO Intern', 'Internship', 'digital-marketing',
+    'Learn how websites get found on Google.',
+    ['Keywords', 'Search Console', 'GA4'],
+    ['Research keywords', 'Update page titles and content', 'Prepare reports'],
+    ['Interest in search and writing']),
+  make('social-media-intern', 'Social Media Intern', 'Internship', 'digital-marketing',
+    'Plan and schedule posts and reels.',
+    ['Instagram', 'Canva', 'Captions'],
+    ['Draft the content calendar', 'Write captions', 'Schedule posts'],
+    ['Familiar with social media platforms']),
+  make('freelance-content-writer', 'Freelance Content Writer', 'Freelance', 'digital-marketing',
+    'Write articles and website copy.',
+    ['Writing', 'SEO', 'Research'],
+    ['Write researched articles', 'Write landing page copy', 'Revise on feedback'],
+    ['Writing samples']),
+  make('freelance-graphic-designer', 'Freelance Graphic Designer', 'Freelance', 'digital-marketing',
+    'Design creatives for posts and campaigns.',
+    ['Figma', 'Photoshop', 'Branding'],
+    ['Design social creatives', 'Follow brand guidelines', 'Share source files'],
+    ['A design portfolio']),
+  make('freelance-video-editor', 'Freelance Video Editor', 'Freelance', 'digital-marketing',
+    'Edit short videos and reels.',
+    ['Premiere Pro', 'CapCut', 'Reels'],
+    ['Edit client footage', 'Add captions and music', 'Deliver platform-ready files'],
+    ['Sample edits']),
+  make('freelance-ads-specialist', 'Freelance Google & Meta Ads Specialist', 'Freelance', 'digital-marketing',
+    'Run and improve paid campaigns.',
+    ['Google Ads', 'Meta Ads', 'Tracking'],
+    ['Set up campaigns and tracking', 'Optimise against budget', 'Report results'],
+    ['Campaigns you have managed'])
 ];
-
-/** Details for the five original openings, merged into FALLBACK_CAREERS. */
-export const ORIGINAL_DETAILS = {
-  'senior-react-developer': {
-    experience: '2+ yrs', type: 'Full-time · 2+ yrs',
-    responsibilities: ['Build React applications and reusable components', 'Connect front ends to Node.js APIs', 'Improve speed, accessibility and SEO', 'Review code and mentor juniors'],
-    qualifications: ['2+ years with React and JavaScript', 'Good knowledge of Node.js and REST APIs', 'Experience with Git and responsive design', ...COMMON_QUALS],
-    skills: ['React', 'JavaScript', 'Node.js', 'CSS', 'Git']
-  },
-  'seo-content-strategist': {
-    experience: '2+ yrs',
-    responsibilities: ['Plan keyword and content strategy', 'Optimise on-page and technical SEO', 'Report traffic and lead growth'],
-    qualifications: ['2+ years in SEO or content', 'Hands-on with Search Console and GA4', ...COMMON_QUALS],
-    skills: ['SEO', 'Content Writing', 'GA4', 'Search Console']
-  },
-  'ui-ux-designer': {
-    experience: '2+ yrs',
-    responsibilities: ['Create wireframes and prototypes', 'Design web and mobile interfaces', 'Maintain brand and design systems'],
-    qualifications: ['2+ years of UI/UX experience', 'Strong portfolio and Figma skills', ...COMMON_QUALS],
-    skills: ['Figma', 'Wireframing', 'Prototyping', 'Design Systems']
-  },
-  'automation-engineer': {
-    experience: FRESHER, type: `Full-time · ${FRESHER}`,
-    responsibilities: ['Build n8n / Zapier workflows', 'Connect CRM, WhatsApp Business and email', 'Monitor and fix failed automations'],
-    qualifications: ['Basic knowledge of APIs and webhooks', 'Some JavaScript is a plus', ...COMMON_QUALS],
-    skills: ['n8n', 'Zapier', 'APIs', 'Webhooks', 'CRM']
-  },
-  'digital-marketing-intern': {
-    experience: 'Freshers', schedule: 'Internship',
-    responsibilities: ['Assist with Google Ads and Meta Ads', 'Prepare social media posts', 'Track results in GA4'],
-    qualifications: ['Any degree; freshers can apply', 'Interest in digital marketing', ...COMMON_QUALS],
-    skills: ['Google Ads', 'Meta Ads', 'GA4', 'Social Media']
-  }
-};
-
-export const CAREERS_POSTED = POSTED;
-export const CAREERS_APPLY_BEFORE = APPLY_BEFORE;

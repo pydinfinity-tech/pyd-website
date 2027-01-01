@@ -115,6 +115,28 @@ export const api = {
     };
   },
 
+  requestQuote: (payload) =>
+    request('/quote', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      token: ''
+    }),
+
+  submitCareerInquiry: (payload) =>
+    payload instanceof FormData
+      ? request('/careers/apply', {
+          method: 'POST',
+          body: payload,
+          token: ''
+        })
+      : request('/careers/apply', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          token: ''
+        }),
+
   getAuthConfig: () => request('/auth/config', { token: '' }),
   getMe: () => request('/auth/me'),
   login: (payload) =>

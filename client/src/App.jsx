@@ -8,17 +8,32 @@ import Footer from './components/Footer';
 import FloatingActions from './components/FloatingActions';
 import CookieBanner from './components/CookieBanner';
 import HomePage from './pages/HomePage';
-import AboutPage from './pages/AboutPage';
-import ServicesIndexPage from './pages/ServicesIndexPage';
-import ServicePage from './pages/ServicePage';
+import ServicesPage from './pages/ServicesPage';
+import ServiceDetailPage from './pages/ServiceDetailPage';
+import ShowcasePage from './pages/ShowcasePage';
+import { ALL_SERVICE_OFFERINGS } from './data/serviceOfferings';
 import PortfolioPage from './pages/PortfolioPage';
+import BonVoyageCaseStudyPage from './pages/BonVoyageCaseStudyPage';
+import BharathCaseStudyPage from './pages/BharathCaseStudyPage';
 import CareersPage from './pages/CareersPage';
+import QuotePage from './pages/QuotePage';
 import ContactPage from './pages/ContactPage';
 import SignInPage from './pages/SignInPage';
 import JobDetailPage from './pages/JobDetailPage';
+import RoleDetailPage from './pages/RoleDetailPage';
 import MyApplicationsPage from './pages/MyApplicationsPage';
 import LegalPage from './pages/LegalPage';
 import NotFoundPage from './pages/NotFoundPage';
+
+// Links from the earlier six-service layout
+const OLD_SERVICE_LINKS = [
+  ['/website-development', '/services/it-solutions'],
+  ['/services/website-development', '/services/it-solutions'],
+  ['/services/workflow-automation', '/services/it-solutions?type=process-automation'],
+  ['/services/support-and-maintenance', '/services/it-solutions?type=it-support'],
+  ['/services/brand-identity', '/services/digital-marketing?type=graphic-creatives'],
+  ['/services/ads-and-social-media', '/services/digital-marketing?type=social-media']
+];
 
 const HOME_SECTION_IDS = ['top', 'services', 'portfolio', 'about', 'testimonials', 'careers', 'contact'];
 
@@ -69,17 +84,28 @@ export default function App() {
       <main id="main-content" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<HomePage services={services} />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/services" element={<ServicesIndexPage services={services} />} />
-          <Route path="/services/:slug" element={<ServicePage services={services} />} />
-          <Route
-            path="/website-development"
-            element={<Navigate to="/services/website-development" replace />}
-          />
+          <Route path="/about" element={<Navigate to="/#about" replace />} />
+          <Route path="/quote" element={<QuotePage services={services} />} />
+          <Route path="/services" element={<ServicesPage services={services} />} />
+          {ALL_SERVICE_OFFERINGS.map((offering) => (
+            <Route
+              key={offering.slug}
+              path={offering.path}
+              element={<ServiceDetailPage offering={offering} />}
+            />
+          ))}
+          <Route path="/services/:slug" element={<ServicesPage services={services} />} />
+          {OLD_SERVICE_LINKS.map(([from, to]) => (
+            <Route key={from} path={from} element={<Navigate to={to} replace />} />
+          ))}
+          <Route path="/showcase" element={<ShowcasePage />} />
           <Route path="/portfolio" element={<PortfolioPage />} />
-          <Route path="/careers" element={<CareersPage />} />
+          <Route path="/work/bon-voyage" element={<BonVoyageCaseStudyPage />} />
+          <Route path="/work/bharath-computer-systems" element={<BharathCaseStudyPage />} />
+          <Route path="/careers" element={<CareersPage services={services} />} />
+          <Route path="/careers/role/:id" element={<RoleDetailPage />} />
           <Route path="/careers/:slug" element={<JobDetailPage />} />
-          <Route path="/careers/apply/:slug" element={<CareersPage />} />
+          <Route path="/careers/apply/:slug" element={<CareersPage services={services} />} />
           <Route path="/my-applications" element={<MyApplicationsPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/signin" element={<SignInPage key="signin" />} />

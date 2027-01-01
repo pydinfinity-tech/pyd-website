@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { FALLBACK_HOME_FAQS, FALLBACK_SERVICES } from '../src/data/fallbackContent.js';
+import { ALL_SERVICE_OFFERINGS } from '../src/data/serviceOfferings.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.resolve(__dirname, '../dist');
@@ -29,24 +30,17 @@ function buildRouteMeta() {
       faqs: FALLBACK_HOME_FAQS
     },
     {
-      path: '/about',
-      title: 'About Us | Pydinfinity Solutions LLP — Chennai Digital Solution Agency',
-      description: 'Learn about Pydinfinity Solutions LLP in Mogappair, Chennai — our vision, mission, and delivery process.',
-      h1: 'Why businesses choose Pydinfinity Solutions LLP',
-      intro: 'Founded in Mogappair, Chennai, we help SMEs and growing brands turn websites into dependable revenue channels.'
-    },
-    {
       path: '/services',
-      title: 'All Services | Website Development, SEO, Ads & Automation | Pydinfinity Solutions LLP',
-      description: 'Explore all 6 core services by Pydinfinity Solutions LLP in Chennai.',
-      h1: 'Growth based digital services',
-      intro: 'Branding & UI/UX, Web Development, Workflow Automation, Local SEO, Digital Marketing & Ads, and Support.'
+      title: 'IT, Cybersecurity & Digital Marketing Services | PYD Chennai',
+      description: 'Explore IT solutions, cybersecurity and digital marketing services by Pydinfinity Solutions LLP in Chennai.',
+      h1: 'IT, Cybersecurity & Digital Marketing Services',
+      intro: 'IT Solutions, Cybersecurity and Digital Marketing.'
     },
     {
       path: '/portfolio',
-      title: 'Portfolio | Our Previous Works | Pydinfinity Solutions LLP',
+      title: 'Portfolio | Our Works | Pydinfinity Solutions LLP',
       description: 'Explore websites, UI/UX systems, Shopify stores, SEO campaigns, and CRM automation built by Pydinfinity Solutions LLP.',
-      h1: 'Our previous works',
+      h1: 'Our Works',
       intro: 'Selected client platforms, branding projects, and lead-generation funnels.'
     },
     {
@@ -134,12 +128,56 @@ function buildRouteMeta() {
       path: `/services/${service.slug}`,
       title: service.meta_title,
       description: service.meta_description,
-      h1: service.title,
+      h1: service.heading,
       intro: service.summary,
       service,
       faqs: service.faqs || []
     });
   }
+
+  for (const offering of ALL_SERVICE_OFFERINGS) {
+    routes.push({
+      path: offering.path,
+      title: offering.metaTitle,
+      description: offering.metaDescription,
+      h1: offering.title,
+      intro: offering.description,
+      service: {
+        title: offering.title,
+        meta_description: offering.metaDescription
+      }
+    });
+  }
+
+  routes.push({
+    path: '/showcase',
+    title: 'Live Demos & Project Showcase | Pydinfinity Solutions LLP',
+    description:
+      'Explore our project work and upcoming live demos across web, app, software, AI, advanced technology, and cloud services.',
+    h1: 'Live Demos & Project Showcase',
+    intro:
+      'Try our demos and explore our project work across websites, custom software, AI automation, advanced technology, and cloud systems.'
+  });
+
+  routes.push({
+    path: '/work/bon-voyage',
+    title: 'Travel Agency Website Design & Booking Enquiry Experience | Bon Voyage Travels & Tours',
+    description:
+      'Bon Voyage Travels & Tours offers holidays, flights and travel services. We designed a bright, easy-to-browse website that helps travellers discover packages, search flights, view seasonal deals and send an enquiry in a few taps.',
+    h1: 'Travel Agency Website Design & Booking Enquiry Experience',
+    intro:
+      'Bon Voyage Travels & Tours offers holidays, flights and travel services. We designed a bright, easy-to-browse website that helps travellers discover packages, search flights, view seasonal deals and send an enquiry in a few taps.'
+  });
+
+  routes.push({
+    path: '/work/bharath-computer-systems',
+    title: 'Bharath Computer Systems: Google Business Profile Optimisation | Pydinfinity Solutions LLP',
+    description:
+      'Local SEO and Google Business Profile optimisation for Bharath Computer Systems in Mogappair West, Chennai — growing monthly calls from 51 to 74 (+45%) in two months.',
+    h1: 'Google Business Profile Optimisation',
+    intro:
+      'A computer service shop in Mogappair West, Chennai, partnered with us to grow calls. Over October and November 2026, we improved its Business Profile with regular posts, keyword research and local targeting. Monthly calls rose from 51 to 74.'
+  });
 
   return routes;
 }

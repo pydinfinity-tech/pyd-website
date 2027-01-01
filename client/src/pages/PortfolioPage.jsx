@@ -31,7 +31,7 @@ export default function PortfolioPage() {
   return (
     <div className="route-fade">
       <Seo
-        title="Portfolio | Our Previous Works | Pydinfinity Solutions LLP"
+        title="Portfolio | Our Works | Pydinfinity Solutions LLP"
         description="Explore websites, UI/UX systems, Shopify stores, SEO campaigns, and CRM automation built by Pydinfinity Solutions LLP in Chennai."
         canonicalPath="/portfolio"
       />
@@ -43,7 +43,7 @@ export default function PortfolioPage() {
             <span>/</span>
             <span aria-current="page" style={{ color: '#ffffff' }}>Portfolio</span>
           </nav>
-          <h1 style={{ color: '#ffffff' }}>Our previous works</h1>
+          <h1 style={{ color: '#ffffff' }}>Our Works: Websites, Branding &amp; Marketing Projects</h1>
           <p style={{ maxWidth: '56ch', marginTop: 14 }}>
             Selected client platforms, branding projects, and lead-generation funnels built with replaceable RGB visual showcases.
           </p>
@@ -66,21 +66,36 @@ export default function PortfolioPage() {
           </div>
 
           <div className="portfolio-grid-3">
-            {filtered.map((project, idx) => (
-              <button
-                key={project.id || project.name}
-                type="button"
-                className="portfolio-tile"
-                data-rgb-slot={`portfolio-${idx + 1}`}
-                onClick={() => setSelected(project)}
-              >
-                <img src={project.image_url} alt={`${project.name} — ${project.category}`} loading="lazy" />
-                <div className="portfolio-tile__overlay">
-                  <div className="portfolio-tile__cat">{project.category}</div>
-                  <div className="portfolio-tile__name">{project.name}</div>
-                </div>
-              </button>
-            ))}
+            {filtered.map((project, idx) =>
+              project.detail_url ? (
+                <Link
+                  key={project.id || project.name}
+                  to={project.detail_url}
+                  className="portfolio-tile"
+                  data-rgb-slot={`portfolio-${idx + 1}`}
+                >
+                  <img src={project.image_url} alt={`${project.name} — ${project.category}`} loading="lazy" />
+                  <div className="portfolio-tile__overlay">
+                    <div className="portfolio-tile__cat">{project.category}</div>
+                    <div className="portfolio-tile__name">{project.name}</div>
+                  </div>
+                </Link>
+              ) : (
+                <button
+                  key={project.id || project.name}
+                  type="button"
+                  className="portfolio-tile"
+                  data-rgb-slot={`portfolio-${idx + 1}`}
+                  onClick={() => setSelected(project)}
+                >
+                  <img src={project.image_url} alt={`${project.name} — ${project.category}`} loading="lazy" />
+                  <div className="portfolio-tile__overlay">
+                    <div className="portfolio-tile__cat">{project.category}</div>
+                    <div className="portfolio-tile__name">{project.name}</div>
+                  </div>
+                </button>
+              )
+            )}
           </div>
 
           <div style={{ textAlign: 'center', marginTop: 42 }}>

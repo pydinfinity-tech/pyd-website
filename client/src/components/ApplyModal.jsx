@@ -6,7 +6,7 @@ import { isEmail, isHttpUrl, normalizeContactPhone } from '../utils/validators';
 import Button from './Button';
 import CareerList from './CareerList';
 
-const NOTICE_OPTIONS = ['Immediate', '15 days', '30 days', '60 days', '90 days'];
+const NOTICE_OPTIONS = ['Immediately', 'Within 2 weeks', 'Within a month', 'Later'];
 const accountPhone = (u) => {
   if (!u?.phone) return '';
   return u.country_code && u.country_code !== '+91' ? `${u.country_code}${u.phone}` : u.phone;
@@ -168,7 +168,7 @@ export default function ApplyModal({ open, onClose, initialJob = null }) {
               Careers at PYD
             </span>
             <h3 style={{ marginTop: 10 }}>
-              {selectedJob ? `Apply: ${selectedJob.title}` : 'Open Roles in Chennai'}
+              {selectedJob ? `Apply: ${selectedJob.title}` : 'Internship & Freelance Roles'}
             </h3>
           </div>
           <button type="button" className="icon-btn" aria-label="Close modal" onClick={onClose}>
@@ -299,7 +299,7 @@ export default function ApplyModal({ open, onClose, initialJob = null }) {
               </div>
 
               <div className="field">
-                <label htmlFor="apply-company">Current Company</label>
+                <label htmlFor="apply-company">College / Company</label>
                 <input
                   id="apply-company"
                   type="text"
@@ -312,7 +312,7 @@ export default function ApplyModal({ open, onClose, initialJob = null }) {
 
             <div className="form-row-2">
               <div className="field">
-                <label htmlFor="apply-notice">Notice Period</label>
+                <label htmlFor="apply-notice">Available From</label>
                 <select id="apply-notice" value={form.notice_period} onChange={handleField('notice_period')}>
                   <option value="">Select</option>
                   {NOTICE_OPTIONS.map((opt) => (
@@ -324,11 +324,11 @@ export default function ApplyModal({ open, onClose, initialJob = null }) {
               </div>
 
               <div className="field">
-                <label htmlFor="apply-salary">Expected Salary</label>
+                <label htmlFor="apply-salary">Expected Stipend / Rate</label>
                 <input
                   id="apply-salary"
                   type="text"
-                  placeholder="e.g. 6 LPA"
+                  placeholder="Optional"
                   value={form.expected_salary}
                   onChange={handleField('expected_salary')}
                 />

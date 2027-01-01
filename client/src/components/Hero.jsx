@@ -1,12 +1,5 @@
 import Button from './Button';
 
-const HERO_METRICS = [
-  { value: '750+', label: 'Projects completed', highlight: false },
-  { value: '12+', label: 'Years of experience', highlight: false },
-  { value: '400+', label: 'Clients worldwide', highlight: false },
-  { value: '+240%', label: 'Growth with SEO, web and automation', highlight: true }
-];
-
 export default function Hero() {
   const scrollToContact = (e) => {
     e.preventDefault();
@@ -42,21 +35,6 @@ export default function Hero() {
             <Button variant="outline-nav" to="/portfolio">
               View portfolio
             </Button>
-          </div>
-
-          <div className="hero-banner__metrics" aria-label="Agency performance highlights">
-            {HERO_METRICS.map((metric) => (
-              <div key={metric.label} className="hero-metric">
-                <div
-                  className={`hero-metric__value${
-                    metric.highlight ? ' hero-metric__value--green' : ''
-                  }`}
-                >
-                  {metric.value}
-                </div>
-                <div className="hero-metric__label">{metric.label}</div>
-              </div>
-            ))}
           </div>
         </div>
       </div>

@@ -9,6 +9,8 @@ import { rateLimit } from './util.js';
 import { clean, isEmail, normalizePhone } from './validators.js';
 import authRoutes from './auth.js';
 import applicationRoutes from './applications.js';
+import careerInquiryRoutes from './careerInquiry.js';
+import quoteRoutes from './quote.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -20,6 +22,8 @@ app.use(express.json({ limit: '50kb' }));
 app.get('/api/health', (_req, res) => res.json({ ok: true, storage: dbMode() }));
 app.use('/api/auth', authRoutes);
 app.use('/api/applications', applicationRoutes);
+app.use('/api/careers', careerInquiryRoutes);
+app.use('/api/quote', quoteRoutes);
 
 app.post('/api/contact', rateLimit(8), async (req, res) => {
   const b = req.body || {};

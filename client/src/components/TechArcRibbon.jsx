@@ -1,55 +1,41 @@
-const TOOL_BADGES = [
-  { label: 'React & Vite', icon: '<>' },
-  { label: 'SEO Search', icon: 'Q+' },
-  { label: 'Cloud & CMS', icon: '{}' },
-  { label: 'Automation', icon: '⚡' },
-  { label: 'Analytics', icon: '✦' },
-  { label: 'Node & API', icon: '>_ ' },
-  { label: 'Design Kit', icon: '⌘' }
-];
+import {
+  siCloudflare, siDjango, siDocker, siFigma, siGit, siGoogleads, siGoogleanalytics, siGooglecloud, siHubspot,
+  siJavascript, siMeta, siMysql, siN8n, siNodedotjs, siPostgresql, siPython, siReact, siShopify, siSpringboot,
+  siWhatsapp, siWoocommerce, siWordpress, siZoho
+} from 'simple-icons';
 
-export default function TechArcRibbon({ flow = false }) {
-  if (flow) {
-    const items = [...TOOL_BADGES, ...TOOL_BADGES, ...TOOL_BADGES, ...TOOL_BADGES];
-    return (
-      <div className="tech-flow" aria-label="Technologies we work with">
-        <div className="tech-flow__track">
-          {items.map((item, idx) => (
-            <div
-              key={`${item.label}-${idx}`}
-              className="tech-flow__item"
-              style={{ animationDelay: `${(idx % TOOL_BADGES.length) * -0.42}s` }}
-            >
-              <div
-                className="tech-arc__badge"
-                title={item.label}
-                aria-label={item.label}
-              >
-                <span style={{ fontFamily: 'monospace', fontWeight: 700, fontSize: 15 }}>
-                  {item.icon}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    );
-  }
+const BUILD = [siReact, siNodedotjs, siPython, siDjango, siSpringboot, siJavascript, siMysql, siPostgresql, siDocker, siGooglecloud, siCloudflare, siGit];
+const GROW = [siWordpress, siShopify, siWoocommerce, siGoogleads, siGoogleanalytics, siMeta, siWhatsapp, siHubspot, siZoho, siN8n, siFigma];
 
+function Logo({ icon }) {
   return (
-    <div className="tech-arc" aria-label="Technologies we work with">
-      {TOOL_BADGES.map((item) => (
-        <div
-          key={item.label}
-          className="tech-arc__badge"
-          title={item.label}
-          aria-label={item.label}
-        >
-          <span style={{ fontFamily: 'monospace', fontWeight: 700, fontSize: 15 }}>
-            {item.icon}
-          </span>
-        </div>
+    <li className="logo-pill">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill={`#${icon.hex}`} aria-hidden="true">
+        <path d={icon.path} />
+      </svg>
+      <span>{icon.title}</span>
+    </li>
+  );
+}
+
+// Each row holds the list twice so the loop has no visible seam
+function Row({ icons, reverse }) {
+  return (
+    <div className={`logo-row${reverse ? ' logo-row--reverse' : ''}`}>
+      {[false, true].map((copy) => (
+        <ul key={String(copy)} className="logo-row__set" aria-hidden={copy || undefined}>
+          {icons.map((icon) => <Logo key={icon.slug} icon={icon} />)}
+        </ul>
       ))}
+    </div>
+  );
+}
+
+export default function TechArcRibbon() {
+  return (
+    <div className="logo-marquee" aria-label="Technologies we work with">
+      <Row icons={BUILD} />
+      <Row icons={GROW} reverse />
     </div>
   );
 }

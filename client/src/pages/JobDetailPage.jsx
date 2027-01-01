@@ -5,9 +5,8 @@ import { useAuth } from '../context/AuthContext';
 import { FALLBACK_CAREERS } from '../data/fallbackContent';
 import Seo from '../components/Seo';
 import Button from '../components/Button';
+import { SEGMENT_STYLE } from '../components/serviceIcons';
 import NotFoundPage from './NotFoundPage';
-
-const date = (d) => new Date(d).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
 
 export default function JobDetailPage() {
   const { slug } = useParams();
@@ -45,13 +44,10 @@ export default function JobDetailPage() {
   );
 
   const info = [
-    ['Job Identification', `PYD-${1001 + FALLBACK_CAREERS.indexOf(job)}`],
-    ['Department', job.author],
-    ['Experience', job.experience],
-    ['Posting Date', date(job.posted)],
-    ['Apply Before', date(job.applyBefore)],
-    ['Job Schedule', job.schedule],
-    ['Location', `${job.location}, Tamil Nadu, India`]
+    ['Opportunity', job.kind],
+    ['Service area', SEGMENT_STYLE[job.segment].title],
+    ['Duration', job.duration],
+    ['Location', job.location]
   ];
 
   return (
@@ -60,25 +56,24 @@ export default function JobDetailPage() {
 
       <section className="band band--soft">
         <div className="container job-detail">
-          <Link to="/careers" className="job-detail__back">← All open positions</Link>
+          <Link to="/careers" className="job-detail__back">← All opportunities</Link>
 
           <article className="job-detail__card">
             <header className="job-detail__head">
               <h1>{job.title}</h1>
-              <p>{job.location}, India</p>
-              <span className="job-detail__badge">{job.experience}</span>
+              <p>{job.location}</p>
+              <span className="job-detail__badge">{job.kind}</span>
               <div>{applyButton}</div>
             </header>
 
-            <h2 className="job-detail__title">Job Description</h2>
+            <h2 className="job-detail__title">About the role</h2>
             <p>{job.description}</p>
 
-            <h3>Key Responsibilities</h3>
+            <h3>What you will do</h3>
             <ul>{job.responsibilities.map((r) => <li key={r}>{r}</li>)}</ul>
 
-            <h3>Required Qualifications and Experience</h3>
+            <h3>Who can apply</h3>
             <ul>
-              <li>Experience: {job.experience}</li>
               {job.qualifications.map((q) => <li key={q}>{q}</li>)}
             </ul>
 
@@ -87,7 +82,7 @@ export default function JobDetailPage() {
 
             <div className="job-detail__apply">{applyButton}</div>
 
-            <h2 className="job-detail__title">Job Info</h2>
+            <h2 className="job-detail__title">Details</h2>
             <dl className="job-detail__info">
               {info.map(([k, v]) => (
                 <div key={k}><dt>{k}</dt><dd>{v}</dd></div>

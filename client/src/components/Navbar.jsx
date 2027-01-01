@@ -105,7 +105,7 @@ export default function Navbar({ services, activeSection }) {
               <a
                 href="/#about"
                 className={`navbar__link${
-                  (isHome && activeSection === 'about') || location.pathname === '/about'
+                  isHome && activeSection === 'about'
                     ? ' navbar__link--active'
                     : ''
                 }`}
@@ -190,22 +190,15 @@ export default function Navbar({ services, activeSection }) {
               </a>
             </li>
 
-            <li>
-              <button
-                type="button"
-                className="navbar__search-btn"
-                aria-label="Search website"
-                onClick={() => setSearchOpen(true)}
-              >
-                <SearchIcon size={17} />
-              </button>
-            </li>
           </ul>
         </nav>
 
         <div className="navbar__actions">
+          <button type="button" className="navbar__search-btn" aria-label="Search website" title="Search" onClick={() => setSearchOpen(true)}>
+            <SearchIcon size={19} />
+          </button>
           <div className="navbar__desktop-btns">
-            {user ? (
+            {user && (
               <div ref={profileWrapRef} className="navbar__profile">
                 <button
                   type="button"
@@ -248,20 +241,16 @@ export default function Navbar({ services, activeSection }) {
                   </div>
                 )}
               </div>
-            ) : (
-              <>
-                <Button variant="outline-nav" size="sm" to="/signin">
-                  Sign in
-                </Button>
-                <Button variant="outline-nav" size="sm" to="/signup">
-                  Sign up
-                </Button>
-              </>
             )}
-            <Button variant="primary" size="sm" to="/contact">
+            <Button variant="outline-nav" size="sm" to="/contact">
               <PhoneIcon size={14} />
               <span>Contact us</span>
             </Button>
+            {!user && (
+              <Button variant="primary" size="sm" to="/signup">
+                Register Us
+              </Button>
+            )}
           </div>
 
           <button
