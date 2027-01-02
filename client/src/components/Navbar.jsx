@@ -169,7 +169,7 @@ export default function Navbar({ services, activeSection }) {
                   navigateToSection('portfolio');
                 }}
               >
-                Portfolio
+                Our Works
               </a>
             </li>
 

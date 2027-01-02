@@ -94,26 +94,6 @@ const CONTENT = {
       }
     ]
   },
-  blog: {
-    title: 'Digital Growth Blog & Guides | Pydinfinity Solutions LLP',
-    heading: 'Blog & Insights',
-    path: '/blog',
-    desc: 'Practical guides on website conversion, local SEO in Chennai, Google & Meta Ads, and WhatsApp CRM automation.',
-    sections: [
-      {
-        h: '1. Turning Local Website Visitors Into WhatsApp & Phone Enquiries',
-        p: 'Fast mobile load times, clear service positioning above the fold, and one-tap WhatsApp or call triggers consistently outperform generic brochure templates for Chennai SMEs.'
-      },
-      {
-        h: '2. Ranking in the Chennai Google Maps 3-Pack',
-        p: 'Consistent NAP details, verified service categories, weekly Google Business Profile updates, and structured JSON-LD LocalBusiness schema help customers near Mogappair, Anna Nagar, and Ambattur find you first.'
-      },
-      {
-        h: '3. Automating Lead Follow-Ups Without Losing the Personal Touch',
-        p: 'Connecting website quote forms directly to your CRM and WhatsApp Business API ensures every prospect receives an acknowledgment in seconds rather than hours.'
-      }
-    ]
-  },
   seoChecklist: {
     title: 'Free SEO Checklist for Business Websites | Pydinfinity Solutions LLP',
     heading: 'Free SEO Checklist',
@@ -182,7 +162,7 @@ export default function LegalPage({ type }) {
             </div>
           )}
 
-          {(type === 'support' || type === 'blog' || type === 'seoChecklist' || type === 'faqs') && (
+          {(type === 'support' || type === 'seoChecklist' || type === 'faqs') && (
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 24 }}>
               <Button variant="primary" to="/contact">
                 {type === 'seoChecklist' ? 'Request a Free SEO Audit' : 'Contact Our Team'}

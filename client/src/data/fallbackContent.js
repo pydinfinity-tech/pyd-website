@@ -5,16 +5,6 @@ export const FALLBACK_SERVICES = SERVICES;
 
 export const FALLBACK_PORTFOLIO = [
   {
-    id: 1,
-    name: 'CRISMA Healthcare',
-    category: 'Healthcare · Digital Marketing',
-    summary: 'Patient-first web portal and local SEO funnel driving daily appointment bookings.',
-    image_url: '/images/slots/portfolio-1.jpg',
-    project_url: 'https://pydsolution.com',
-    is_featured: true,
-    sort_order: 1
-  },
-  {
     id: 2,
     name: 'Bon Voyage Travels & Tours',
     category: 'TRAVEL · WEBSITE',
@@ -23,7 +13,7 @@ export const FALLBACK_PORTFOLIO = [
     project_url: 'https://bonvoyagetourism.in/',
     detail_url: '/work/bon-voyage',
     is_featured: true,
-    sort_order: 2
+    sort_order: 1
   },
   {
     id: 7,
@@ -34,82 +24,30 @@ export const FALLBACK_PORTFOLIO = [
     project_url: 'https://pydsolution.com',
     detail_url: '/work/bharath-computer-systems',
     is_featured: true,
-    sort_order: 3
-  },
-  {
-    id: 3,
-    name: 'Nila Organics Store',
-    category: 'D2C Retail · Shopify eCommerce',
-    summary: 'Mobile-first online storefront with UPI checkout and WhatsApp order sync.',
-    image_url: '/images/slots/portfolio-3.jpg',
-    project_url: 'https://pydsolution.com',
-    is_featured: true,
-    sort_order: 4
-  },
-  {
-    id: 4,
-    name: 'Vetri Industrial',
-    category: 'Manufacturing · React & SEO',
-    summary: 'B2B product catalogue with spec sheets and Chennai industrial SEO.',
-    image_url: '/images/slots/portfolio-4.jpg',
-    project_url: 'https://pydsolution.com',
-    is_featured: true,
-    sort_order: 5
-  },
-  {
-    id: 5,
-    name: 'Aura Health App',
-    category: 'HealthTech · Branding & UI/UX',
-    summary: 'Wearable companion UI and cohesive brand system designed in Figma.',
-    image_url: '/images/slots/portfolio-5.jpg',
-    project_url: 'https://pydsolution.com',
-    is_featured: true,
-    sort_order: 6
-  },
-  {
-    id: 6,
-    name: 'Kovai Realty CRM',
-    category: 'Real Estate · Workflow Automation',
-    summary: 'Automated WhatsApp lead routing and CRM pipeline integration in 4 seconds.',
-    image_url: '/images/slots/portfolio-6.jpg',
-    project_url: 'https://pydsolution.com',
-    is_featured: true,
-    sort_order: 7
+    sort_order: 2
   }
 ];
 
+// Add a client's own words as `quote`, `client_name` and `rating` (1-5) once they send them. Never write these for them.
 export const FALLBACK_TESTIMONIALS = [
   {
     id: 1,
-    client_name: 'Dr. Arvind Rajagopal',
-    company: 'CRISMA Healthcare',
-    avatar: '/images/slots/avatar-1.svg',
-    rating: 5,
-    quote: 'PYD restructured our entire patient enquiry flow and local search presence. Within weeks, our clinic started receiving consistent, qualified appointment requests via WhatsApp and phone.'
+    company: 'Bon Voyage Travels & Tours',
+    category: 'Website',
+    summary: 'Travel agency website with an immersive design and an engaging booking experience.',
+    detail_url: '/work/bon-voyage',
+    quote: 'Bon Voyage Travel Club made our travel experience truly memorable! Their team provides excellent support, well-planned travel packages, and personalized services. From destination selection to travel arrangements, everything feels smooth and convenient. A great choice for anyone looking to explore the world with confidence. Highly recommended!',
+    rating: 4.5
   },
   {
     id: 2,
-    client_name: 'Priya Narayanan',
-    company: 'Innefu Labs',
-    avatar: '/images/slots/avatar-2.svg',
-    rating: 5,
-    quote: 'Clean execution from wireframe to launch. Our new website is noticeably faster, effortless for our internal team to update, and presents our enterprise solutions with authority.'
-  },
-  {
-    id: 3,
-    client_name: 'Karthik Subramanian',
-    company: 'Vetri Industrial Components',
-    avatar: '/images/slots/avatar-3.svg',
-    rating: 5,
-    quote: 'Having a responsive partner in Mogappair who understands B2B SEO and lead generation made all the difference. Our website pays for itself in genuine quote enquiries.'
-  },
-  {
-    id: 4,
-    client_name: 'Meenakshi Sundaram',
-    company: 'Nila Organics Store',
-    avatar: '/images/slots/avatar-4.svg',
-    rating: 5,
-    quote: 'Our Shopify checkout and WhatsApp order confirmation automation transformed repeat orders. Support replies always land within the same working day.'
+    company: 'Bharath Computer Systems',
+    category: 'Local SEO',
+    summary: 'Google Business Profile optimisation that helped more customers find and call the business.',
+    detail_url: '/work/bharath-computer-systems',
+    quote: 'Before PYD, our Google calls never crossed 51. After PYD started handling our GMB from October, we got 69 calls in October and 84 calls in November. Really happy with the results. They regularly update our profile, post and keep everything active. Genuine team, good support. Highly recommended if you want more calls from Google.',
+    client_name: 'Bharath Computer Systems',
+    rating: 5
   }
 ];
 

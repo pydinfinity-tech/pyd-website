@@ -37,6 +37,7 @@ export default function Footer() {
             <Link to="/" style={{ display: 'inline-flex', color: '#ffffff', marginBottom: 16 }}>
               <BrandLockup size={42} />
             </Link>
+            <address className="footer__address">{SITE_CONFIG.address}</address>
             <div style={{ fontSize: 14, color: 'var(--slate-300)', marginBottom: 6 }}>
               <a href={`mailto:${SITE_CONFIG.email}`} className="footer__link">{SITE_CONFIG.email}</a>
             </div>
@@ -93,7 +94,6 @@ export default function Footer() {
           <div>
             <div className="footer__heading">Resources</div>
             <ul className="footer__list">
-              <li><Link to="/blog" className="footer__link">Blog</Link></li>
               <li><Link to="/seo-checklist" className="footer__link">Free SEO Checklist</Link></li>
               <li><Link to="/faqs" className="footer__link">FAQs</Link></li>
               <li><Link to="/support" className="footer__link">Support</Link></li>
@@ -145,13 +145,13 @@ export default function Footer() {
         </div>
 
         <div className="footer__bottom">
-          <div>© {year} Pydinfinity Solutions LLP (PYD). {SITE_CONFIG.address}</div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 18 }}>
+          <nav className="footer__policies" aria-label="Policies">
             <Link to="/privacy" className="footer__link">Privacy Policy</Link>
             <Link to="/terms" className="footer__link">Terms &amp; Conditions</Link>
             <Link to="/cookies" className="footer__link">Cookie Policy</Link>
             <Link to="/refund-policy" className="footer__link">Refund Policy</Link>
-          </div>
+          </nav>
+          <div className="footer__copy">© {year} Pydinfinity Solutions LLP (PYD). All rights reserved.</div>
         </div>
       </div>
     </footer>

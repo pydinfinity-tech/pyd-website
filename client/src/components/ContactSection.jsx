@@ -90,8 +90,7 @@ export default function ContactSection({ sourcePage = '/contact', defaultService
           <div>
             <div style={{ fontWeight: 700, fontSize: 15 }}>Head Office</div>
             <div style={{ fontSize: 13.5, color: 'var(--muted)' }}>
-              {SITE_CONFIG.addressLine1}<br />
-              {SITE_CONFIG.addressLine2}
+              {SITE_CONFIG.addressLine1}, {SITE_CONFIG.addressLine2}
             </div>
           </div>
         </div>
@@ -124,7 +123,7 @@ export default function ContactSection({ sourcePage = '/contact', defaultService
           </div>
         </div>
 
-        <div style={{ marginTop: 28, paddingTop: 20, borderTop: '1px solid var(--line)' }}>
+        <div style={{ marginTop: 22, paddingTop: 18, borderTop: '1px solid var(--line)' }}>
           <div style={{ fontWeight: 700, fontSize: 14.5 }}>Follow our social media</div>
           <div className="social-circle-row">
             <a href={SITE_CONFIG.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="social-circle-btn">
@@ -249,7 +248,7 @@ export default function ContactSection({ sourcePage = '/contact', defaultService
             <textarea
               id="contact-message"
               name="message"
-              rows={4}
+              rows={5}
               required
               placeholder="Message"
               value={form.message}

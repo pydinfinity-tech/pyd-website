@@ -1,38 +1,23 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client';
 import { FALLBACK_PORTFOLIO } from '../data/fallbackContent';
 import Seo from '../components/Seo';
 import Button from '../components/Button';
 
-const FILTERS = ['All', 'Web', 'Marketing & SEO', 'Branding & UI/UX', 'Automation'];
-
 export default function PortfolioPage() {
   const [projects, setProjects] = useState(FALLBACK_PORTFOLIO);
-  const [activeFilter, setActiveFilter] = useState('All');
   const [selected, setSelected] = useState(null);
 
   useEffect(() => {
     api.getPortfolio(false).then((r) => r.projects?.length && setProjects(r.projects)).catch(() => {});
   }, []);
 
-  const filtered = useMemo(() => {
-    if (activeFilter === 'All') return projects;
-    return projects.filter((p) => {
-      const cat = (p.category || '').toLowerCase();
-      if (activeFilter === 'Web') return cat.includes('web') || cat.includes('shopify') || cat.includes('react');
-      if (activeFilter === 'Marketing & SEO') return cat.includes('marketing') || cat.includes('seo');
-      if (activeFilter === 'Branding & UI/UX') return cat.includes('brand') || cat.includes('ui/ux');
-      if (activeFilter === 'Automation') return cat.includes('automation') || cat.includes('crm');
-      return true;
-    });
-  }, [projects, activeFilter]);
-
   return (
     <div className="route-fade">
       <Seo
-        title="Portfolio | Our Works | Pydinfinity Solutions LLP"
-        description="Explore websites, UI/UX systems, Shopify stores, SEO campaigns, and CRM automation built by Pydinfinity Solutions LLP in Chennai."
+        title="Our Works | Pydinfinity Solutions LLP"
+        description="See the website and local SEO work Pydinfinity Solutions LLP has delivered for Bon Voyage Travels and Bharath Computer Systems."
         canonicalPath="/portfolio"
       />
 
@@ -41,32 +26,19 @@ export default function PortfolioPage() {
           <nav className="breadcrumb" aria-label="Breadcrumb" style={{ color: 'var(--slate-400)' }}>
             <Link to="/" style={{ color: '#93C5FD' }}>Home</Link>
             <span>/</span>
-            <span aria-current="page" style={{ color: '#ffffff' }}>Portfolio</span>
+            <span aria-current="page" style={{ color: '#ffffff' }}>Our Works</span>
           </nav>
           <h1 style={{ color: '#ffffff' }}>Our Works: Websites, Branding &amp; Marketing Projects</h1>
           <p style={{ maxWidth: '56ch', marginTop: 14 }}>
-            Selected client platforms, branding projects, and lead-generation funnels built with replaceable RGB visual showcases.
+            Client projects we have delivered, from website design to local SEO.
           </p>
         </div>
       </section>
 
       <section className="band band--white">
         <div className="container">
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 32 }}>
-            {FILTERS.map((f) => (
-              <button
-                key={f}
-                type="button"
-                className={`btn btn--sm btn--pill ${activeFilter === f ? 'btn--primary' : 'btn--secondary'}`}
-                onClick={() => setActiveFilter(f)}
-              >
-                {f}
-              </button>
-            ))}
-          </div>
-
-          <div className="portfolio-grid-3">
-            {filtered.map((project, idx) =>
+          <div className="portfolio-grid-3" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 480px))', justifyContent: 'center' }}>
+            {projects.map((project, idx) =>
               project.detail_url ? (
                 <Link
                   key={project.id || project.name}

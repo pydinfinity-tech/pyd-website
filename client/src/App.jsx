@@ -111,7 +111,6 @@ export default function App() {
           <Route path="/signin" element={<SignInPage key="signin" />} />
           <Route path="/signup" element={<SignInPage key="signup" mode="register" />} />
           <Route path="/support" element={<LegalPage type="support" />} />
-          <Route path="/blog" element={<LegalPage type="blog" />} />
           <Route path="/seo-checklist" element={<LegalPage type="seoChecklist" />} />
           <Route path="/faqs" element={<LegalPage type="faqs" />} />
           <Route path="/privacy" element={<LegalPage type="privacy" />} />

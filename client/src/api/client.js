@@ -15,9 +15,9 @@ export const SITE_CONFIG = {
   brandDisplay: 'Pydinfinity Solutions LLP',
   brandTagline: 'Digital & IT Solutions',
   siteUrl: 'https://pydsolution.com',
-  addressLine1: 'Trinity Tower, Venugopal St',
-  addressLine2: 'Mohanram Nagar, Mogappair, Chennai, Tamil Nadu 600037',
-  address: 'Trinity Tower, Venugopal St, Mohanram Nagar, Mogappair, Chennai, Tamil Nadu 600037, India',
+  addressLine1: '49/17, 3rd Floor, Trinity Towers, Venugopal Street',
+  addressLine2: 'Mohanram Nagar, Mogappair (West), Chennai - 600 037',
+  address: '49/17, 3rd Floor, Trinity Towers, Venugopal Street, Mohanram Nagar, Mogappair (West), Chennai - 600 037, India',
   phoneDisplay: import.meta.env.VITE_PHONE_DISPLAY || '+91 72004 56770',
   phoneHref: `tel:${(import.meta.env.VITE_PHONE_DISPLAY || '+917200456770').replace(/[^+\d]/g, '')}`,
   whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER || '917200456770',
@@ -29,7 +29,7 @@ export const SITE_CONFIG = {
   ga4Id: import.meta.env.VITE_GA4_ID || '',
   mapEmbedUrl:
     import.meta.env.VITE_MAP_EMBED_URL ||
-    'https://www.google.com/maps?q=Trinity+Tower,+Venugopal+St,+Mohanram+Nagar,+Mogappair,+Chennai+600037&output=embed',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3600!2d80.1774716!3d13.0821902!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5263fcc4a9ba9d%3A0x753d18745f33abc!2sTrinity%20tower!5e0!3m2!1sen!2sin!4v1700000000000',
   mapOpenUrl:
     import.meta.env.VITE_MAP_OPEN_URL ||
     'https://maps.app.goo.gl/4PR524WQqCoP6BUZ9'

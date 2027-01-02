@@ -132,7 +132,7 @@ export default function HomePage({ services }) {
       <section id="testimonials" className="band band--soft">
         <div className="container">
           <div className="section-header">
-            <span className="eyebrow">Testimonial</span>
+            <span className="eyebrow">Our clients</span>
             <h2>What our clients say</h2>
           </div>
 
@@ -149,15 +149,14 @@ export default function HomePage({ services }) {
 
       {/* 8. Validated Contact Form & Address Map */}
       <section id="contact" className="band band--soft" style={{ paddingBottom: 0 }}>
-        <div className="container" style={{ paddingBottom: 56 }}>
+        <div className="container">
           <div className="section-header">
             <span className="eyebrow">Contact us</span>
             <h2>Get in touch with our team</h2>
           </div>
-
-          <ContactSection sourcePage="/" />
         </div>
 
+        <ContactSection sourcePage="/" />
         <AddressMap />
       </section>
 

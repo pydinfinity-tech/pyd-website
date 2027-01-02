@@ -1,31 +1,44 @@
+import { ArrowUpRight, MapPin, Phone } from 'lucide-react';
 import { SITE_CONFIG } from '../api/client';
+
+const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(SITE_CONFIG.address)}`;
 
 export default function AddressMap() {
   return (
-    <section className="map-section" aria-label="Office location map">
-      <div className="map-overlay-card">
-        <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: 15, color: 'var(--ink)' }}>
-          {SITE_CONFIG.companyName}
+    <section className="office" aria-labelledby="office-heading">
+      <div className="office__card">
+        <div className="office__info">
+          <span className="office__icon" aria-hidden="true">
+            <MapPin size={28} />
+          </span>
+          <span className="office__eyebrow">Visit our office</span>
+          <h2 id="office-heading">Trinity Towers, Mogappair (W)</h2>
+          <address>
+            {SITE_CONFIG.addressLine1}, {SITE_CONFIG.addressLine2}
+          </address>
+          <div className="office__actions">
+            <a className="office__btn office__btn--solid" href={directionsUrl} target="_blank" rel="noopener noreferrer">
+              Get Directions <ArrowUpRight size={17} />
+            </a>
+            <a className="office__btn" href={SITE_CONFIG.phoneHref}>
+              <Phone size={16} /> Call Us
+            </a>
+          </div>
         </div>
-        <p style={{ margin: '4px 0 8px', fontSize: 13, color: 'var(--muted)' }}>
-          {SITE_CONFIG.addressLine1}, {SITE_CONFIG.addressLine2}
-        </p>
-        <a
-          href={SITE_CONFIG.mapOpenUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{ fontSize: 13, fontWeight: 600 }}
-        >
-          View larger map ↗
-        </a>
-      </div>
 
-      <iframe
-        title="Pydinfinity Solutions LLP — Mogappair, Chennai Office Location"
-        src={SITE_CONFIG.mapEmbedUrl}
-        loading="lazy"
-        referrerPolicy="no-referrer-when-downgrade"
-      />
+        <div className="office__map">
+          <iframe
+            title="Pydinfinity Solutions LLP office location on Google Maps"
+            src={SITE_CONFIG.mapEmbedUrl}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+          <a className="office__open" href={SITE_CONFIG.mapOpenUrl} target="_blank" rel="noopener noreferrer">
+            <MapPin size={17} /> Open in Google Maps
+          </a>
+        </div>
+      </div>
     </section>
   );
 }

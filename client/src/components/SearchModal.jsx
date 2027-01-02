@@ -35,7 +35,7 @@ export default function SearchModal({ open, onClose, services }) {
 
     FALLBACK_PORTFOLIO.forEach((p) => {
       if (!q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)) {
-        list.push({ type: 'Portfolio', title: p.name, desc: p.category, to: '/portfolio' });
+        list.push({ type: 'Our Works', title: p.name, desc: p.category, to: '/portfolio' });
       }
     });
 

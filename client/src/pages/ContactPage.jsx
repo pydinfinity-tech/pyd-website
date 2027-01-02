@@ -26,12 +26,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Overlapping Floating Split Card */}
-      <section className="container contact-card-wrap">
-        <ContactSection sourcePage="/contact" />
-      </section>
-
-      {/* Full-Width Interactive Address Map */}
+      <ContactSection sourcePage="/contact" />
       <AddressMap />
     </div>
   );

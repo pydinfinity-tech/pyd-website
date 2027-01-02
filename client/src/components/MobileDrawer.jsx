@@ -106,7 +106,7 @@ export default function MobileDrawer({
           </li>
           <li>
             <button type="button" className="mobile-drawer__item" onClick={() => handleSection('portfolio')}>
-              Portfolio
+              Our Works
             </button>
           </li>
           <li>

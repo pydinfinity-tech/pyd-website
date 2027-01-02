@@ -65,7 +65,7 @@ export default function Seo({
         email: SITE_CONFIG.email,
         address: {
           '@type': 'PostalAddress',
-          streetAddress: 'Trinity Tower, Venugopal St, Mohanram Nagar, Mogappair',
+          streetAddress: '49/17, 3rd Floor, Trinity Towers, Venugopal Street, Mohanram Nagar, Mogappair (West)',
           addressLocality: 'Chennai',
           addressRegion: 'Tamil Nadu',
           postalCode: '600037',

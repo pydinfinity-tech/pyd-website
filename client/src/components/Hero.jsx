@@ -33,7 +33,7 @@ export default function Hero() {
               Book a call
             </Button>
             <Button variant="outline-nav" to="/portfolio">
-              View portfolio
+              View our works
             </Button>
           </div>
         </div>

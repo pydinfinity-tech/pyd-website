@@ -38,10 +38,10 @@ function buildRouteMeta() {
     },
     {
       path: '/portfolio',
-      title: 'Portfolio | Our Works | Pydinfinity Solutions LLP',
-      description: 'Explore websites, UI/UX systems, Shopify stores, SEO campaigns, and CRM automation built by Pydinfinity Solutions LLP.',
+      title: 'Our Works | Pydinfinity Solutions LLP',
+      description: 'Website and local SEO work delivered by Pydinfinity Solutions LLP for Bon Voyage Travels and Bharath Computer Systems.',
       h1: 'Our Works',
-      intro: 'Selected client platforms, branding projects, and lead-generation funnels.'
+      intro: 'Client projects we have delivered, from website design to local SEO.'
     },
     {
       path: '/careers',
@@ -70,13 +70,6 @@ function buildRouteMeta() {
       description: 'Get technical support, maintenance updates, and site assistance from Pydinfinity Solutions LLP Chennai.',
       h1: 'Support Center',
       intro: 'Working-day response SLA for active Pydinfinity Solutions LLP clients.'
-    },
-    {
-      path: '/blog',
-      title: 'Digital Growth Blog & Guides | Pydinfinity Solutions LLP',
-      description: 'Practical guides on website conversion, local SEO in Chennai, Google & Meta Ads, and WhatsApp CRM automation.',
-      h1: 'Blog & Insights',
-      intro: 'Practical website, SEO, and automation guides from Pydinfinity Solutions LLP.'
     },
     {
       path: '/seo-checklist',
